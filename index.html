@@ -1,45 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="paper">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pulkit Katariya | Systems, open source, and AI engineering</title>
-  <meta name="description" content="Portfolio of Pulkit Katariya (kryz73), Mathematics and Scientific Computing undergraduate at IIITM Gwalior. OpenPrinting and CNCF Volcano contributor building C/C++ systems, Go services, and grounded AI applications.">
-  <meta name="keywords" content="Pulkit Katariya, kryz73, Software Engineer, OpenPrinting, libcupsfilters, CNCF Volcano, PaperSpec, C, C++, Go, Python, IIITM Gwalior">
+  <title>Pulkit Katariya | The Compute Bench</title>
+  <meta name="description" content="Interactive engineering portfolio of Pulkit Katariya (kryz73). OpenPrinting and CNCF Volcano contributor, AVX2 systems builder, and grounded AI engineer at IIITM Gwalior.">
+  <meta name="keywords" content="Pulkit Katariya, kryz73, OpenPrinting, libcupsfilters, CNCF Volcano, PaperSpec, GEMM, AVX2, C, C++, Go, Python, IIITM Gwalior">
   <meta name="author" content="Pulkit Katariya">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kryz73.github.io/">
-  <meta property="og:title" content="Pulkit Katariya">
-  <meta property="og:description" content="Systems, open source, and grounded AI engineering. IIITM Gwalior, class of 2028.">
+  <meta property="og:title" content="Pulkit Katariya | The Compute Bench">
+  <meta property="og:description" content="Interactive systems, open source, and AI engineering portfolio.">
+
+  <script>
+    try {
+      var saved = localStorage.getItem("kryz73-theme");
+      if (saved === "console" || saved === "paper") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (e) {}
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
-    :root {
-      --bg: #f6f7f8;
+    :root,
+    html[data-theme="paper"] {
+      --bg: #eef1f5;
+      --grid-dot: rgba(14, 19, 26, 0.08);
       --surface: #ffffff;
-      --ink: #11161d;
-      --ink-2: #4a5563;
-      --ink-3: #5f6c7b;
-      --rule: #d6dce3;
-      --rule-strong: #b2bcc8;
-      --accent: #1849a9;
-      --accent-hover: #123a88;
-      --accent-soft: #ebf1fc;
-      --merged: #146c43;
-      --merged-soft: #e7f5ee;
-      --open: #8a5100;
-      --open-soft: #fef4e4;
+      --surface-2: #e4e9f0;
+      --surface-hover: #f5f7fa;
+      --ink: #0e131a;
+      --ink-2: #3d4857;
+      --ink-3: #596575;
+      --rule: #cfd6e0;
+      --rule-strong: #9faab9;
+      --accent: #1648e8;
+      --accent-hover: #0f38bd;
+      --accent-soft: #e8eeff;
+      --ok: #0a7d52;
+      --ok-soft: #e2f5ec;
+      --warn: #a45b00;
+      --warn-soft: #fef2de;
+      --shadow-float: 0 22px 54px rgba(14, 19, 26, 0.16);
+      --header-bg: rgba(238, 241, 245, 0.88);
+    }
+
+    html[data-theme="console"] {
+      --bg: #0b0e14;
+      --grid-dot: rgba(148, 163, 184, 0.11);
+      --surface: #121721;
+      --surface-2: #19202e;
+      --surface-hover: #1a2232;
+      --ink: #edf2f8;
+      --ink-2: #b0bccd;
+      --ink-3: #8090a6;
+      --rule: #242e40;
+      --rule-strong: #394861;
+      --accent: #5b8cff;
+      --accent-hover: #7aa3ff;
+      --accent-soft: rgba(91, 140, 255, 0.14);
+      --ok: #2fd08f;
+      --ok-soft: rgba(47, 208, 143, 0.13);
+      --warn: #f5a623;
+      --warn-soft: rgba(245, 166, 35, 0.14);
+      --shadow-float: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --header-bg: rgba(11, 14, 20, 0.86);
+    }
+
+    :root {
       --font-display: "Bricolage Grotesque", system-ui, sans-serif;
       --font-body: "IBM Plex Sans", system-ui, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --radius-sm: 4px;
-      --radius-md: 8px;
-      --radius-lg: 10px;
-      --container: 1080px;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --r-sm: 5px;
+      --r-md: 10px;
+      --r-lg: 14px;
+      --container: 1140px;
     }
 
     *, *::before, *::after {
@@ -54,64 +94,73 @@
 
     body {
       margin: 0;
-      background-color: var(--bg);
       color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 22px 22px;
       font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.6;
+      font-size: 15.5px;
+      line-height: 1.58;
       font-variant-numeric: tabular-nums;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     a {
       color: inherit;
     }
 
-    code {
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    code, .mono {
       font-family: var(--font-mono);
-      font-size: 0.87em;
-      background: #eceff3;
-      color: var(--ink);
-      padding: 0.12em 0.36em;
-      border-radius: var(--radius-sm);
+    }
+
+    code {
+      font-size: 0.86em;
+      background: var(--surface-2);
+      padding: 0.1em 0.34em;
+      border-radius: 4px;
     }
 
     :focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
-      border-radius: 3px;
     }
 
     .skip-link {
       position: absolute;
       left: -9999px;
       top: 0;
-      z-index: 200;
+      z-index: 400;
       background: var(--accent);
       color: #ffffff;
       padding: 0.6rem 1rem;
       font-weight: 600;
       text-decoration: none;
+      border-radius: var(--r-sm);
     }
 
     .skip-link:focus {
       left: 1rem;
       top: 1rem;
-      border-radius: var(--radius-sm);
     }
 
     .wrap {
-      width: min(100% - 2.5rem, var(--container));
+      width: min(100% - 2.25rem, var(--container));
       margin-inline: auto;
     }
 
-    /* Header */
+    /* Sticky header + reading rail */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(246, 247, 248, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      z-index: 120;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--rule);
     }
 
@@ -119,150 +168,231 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 64px;
       gap: 1rem;
+      min-height: 62px;
     }
 
     .brand {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.08rem;
-      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
       text-decoration: none;
-      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.025em;
       white-space: nowrap;
     }
 
-    .nav-list {
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .nav-group {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
-    .nav-list a {
+    .nav-links a {
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       color: var(--ink-2);
-      transition: color 0.15s ease;
+      padding: 0.2rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .nav-list a:hover {
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      height: 34px;
+      padding: 0 0.65rem;
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--ink);
       color: var(--ink);
     }
 
-    .nav-resume {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.42rem 0.85rem;
-      border: 1px solid var(--accent);
-      border-radius: var(--radius-sm);
-      color: var(--accent) !important;
-      font-weight: 600 !important;
-      background: transparent;
-      transition: background-color 0.15s ease, color 0.15s ease;
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.08rem 0.3rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      color: var(--ink-3);
+      background: var(--surface-2);
     }
 
-    .nav-resume:hover {
+    .resume-btn {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 0.8rem;
       background: var(--accent);
-      color: #ffffff !important;
+      color: #ffffff;
+      border-radius: var(--r-sm);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .resume-btn:hover {
+      background: var(--accent-hover);
     }
 
     .menu-toggle {
       display: none;
+    }
+
+    .scroll-rail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
       background: transparent;
-      border: 1px solid var(--rule-strong);
-      border-radius: var(--radius-sm);
-      padding: 0.4rem 0.6rem;
-      color: var(--ink);
-      font: inherit;
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
+      pointer-events: none;
+    }
+
+    .scroll-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transform-origin: left center;
     }
 
     /* Hero */
     .hero {
-      padding: 4.5rem 0 3.75rem;
-      border-bottom: 1px solid var(--rule);
+      padding: 3rem 0 3.75rem;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-      gap: 3rem;
-      align-items: start;
+    .hero-head {
+      margin-bottom: 1.85rem;
     }
 
-    .hero-reveal {
-      opacity: 0;
-      transform: translateY(10px);
-      animation: settle 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .hero-reveal-delay {
-      animation-delay: 0.08s;
-    }
-
-    @keyframes settle {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .hero-title {
+    .hero-name {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(2.5rem, 5.4vw, 3.85rem);
-      line-height: 1.03;
-      letter-spacing: -0.035em;
-      margin: 0 0 1.05rem;
-      color: var(--ink);
+      font-size: clamp(2.85rem, 6.4vw, 4.65rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin: 0 0 0.75rem;
     }
 
-    .hero-lead {
+    .hero-tagline {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: clamp(1.18rem, 2.1vw, 1.45rem);
-      line-height: 1.3;
+      font-size: clamp(1.18rem, 2.2vw, 1.55rem);
+      line-height: 1.25;
       letter-spacing: -0.02em;
       color: var(--ink-2);
-      margin: 0 0 1.25rem;
-      max-width: 34ch;
+      margin: 0;
+      max-width: 38ch;
+    }
+
+    .hero-brief {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-lg);
+      padding: 1.75rem 1.85rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.72fr);
+      gap: 2rem;
+      align-items: center;
     }
 
     .hero-copy {
-      margin: 0 0 1.85rem;
+      margin: 0;
       color: var(--ink-2);
-      font-size: 1rem;
-      max-width: 54ch;
+      font-size: 0.98rem;
+      max-width: 60ch;
+    }
+
+    .status-line {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+      padding: 0.45rem 0.78rem;
+      border-radius: var(--r-sm);
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex-shrink: 0;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem;
+      gap: 0.6rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      padding: 0.65rem 1.15rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.94rem;
+      gap: 0.4rem;
+      padding: 0.56rem 0.92rem;
+      border-radius: var(--r-sm);
+      font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
-      cursor: pointer;
       border: 1px solid transparent;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
     }
 
     .btn-primary {
@@ -284,95 +414,54 @@
       border-color: var(--ink);
     }
 
-    .btn-text {
-      padding-inline: 0.5rem;
-      color: var(--ink-2);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      text-decoration-color: var(--rule-strong);
-    }
-
-    .btn-text:hover {
-      color: var(--accent);
-      text-decoration-color: var(--accent);
-    }
-
-    /* Index sheet in hero right column */
-    .index-sheet {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-
-    .index-sheet-head {
-      padding: 0.9rem 1.15rem;
-      border-bottom: 1px solid var(--rule);
-      background: #fafbfc;
-    }
-
-    .index-status {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-size: 0.88rem;
-      color: var(--ink-2);
-      margin: 0;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--merged);
-      flex-shrink: 0;
-    }
-
-    .index-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .index-list li + li {
-      border-top: 1px solid var(--rule);
-    }
-
-    .index-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.72rem 1.15rem;
-      text-decoration: none;
-      font-size: 0.91rem;
-      transition: background-color 0.15s ease;
-    }
-
-    .index-row:hover {
-      background: var(--accent-soft);
-    }
-
-    .index-row-name {
-      font-weight: 500;
+    .btn-subtle {
+      background: var(--surface-2);
       color: var(--ink);
     }
 
-    .index-row-meta {
-      font-size: 0.82rem;
-      color: var(--ink-3);
-      white-space: nowrap;
+    .btn-subtle:hover {
+      background: var(--rule);
     }
 
-    .index-row-meta.is-live {
-      color: var(--merged);
+    .hero-quick-links {
+      border-left: 1px solid var(--rule);
+      padding-left: 1.75rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+      font-size: 0.88rem;
+    }
+
+    .quick-jump {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink-2);
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .quick-jump:last-child {
+      border-bottom: 0;
+    }
+
+    .quick-jump:hover {
+      color: var(--accent);
+    }
+
+    .quick-jump .live-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ok);
       font-weight: 600;
     }
 
     /* Sections */
-    .band {
-      padding: 4rem 0;
-      border-bottom: 1px solid var(--rule);
+    .section {
+      padding: 3.75rem 0;
+      border-top: 1px solid var(--rule);
     }
 
     .section-head {
@@ -380,495 +469,684 @@
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 1.25rem;
-      margin-bottom: 2rem;
+      gap: 1rem 1.5rem;
+      margin-bottom: 1.75rem;
     }
 
     .section-title {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: clamp(1.65rem, 3vw, 2.1rem);
-      letter-spacing: -0.025em;
-      line-height: 1.15;
+      font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+      letter-spacing: -0.028em;
+      line-height: 1.1;
       margin: 0;
-      color: var(--ink);
     }
 
     .section-sub {
-      margin: 0.45rem 0 0;
+      margin: 0.4rem 0 0;
       color: var(--ink-2);
       font-size: 0.96rem;
       max-width: 60ch;
     }
 
-    /* Open source ledger */
-    .oss-ledger {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-
-    .oss-group {
-      display: grid;
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.55fr);
-    }
-
-    .oss-group + .oss-group {
-      border-top: 1px solid var(--rule);
-    }
-
-    .oss-summary {
-      padding: 1.65rem;
-      background: #fafbfc;
-      border-right: 1px solid var(--rule);
-    }
-
-    .oss-name {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
-      margin: 0 0 0.4rem;
-    }
-
-    .oss-name a {
-      text-decoration: none;
-    }
-
-    .oss-name a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .oss-desc {
-      margin: 0 0 0.95rem;
-      color: var(--ink-2);
-      font-size: 0.92rem;
-      max-width: 34ch;
-    }
-
-    .oss-stack {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--ink-3);
-    }
-
-    .pr-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .pr-item {
-      padding: 1.15rem 1.5rem;
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 0.85rem 1rem;
-      align-items: start;
-    }
-
-    .pr-item + .pr-item {
-      border-top: 1px solid var(--rule);
-    }
-
-    .status-pill {
-      display: inline-block;
-      padding: 0.18rem 0.5rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.76rem;
-      font-weight: 600;
-      line-height: 1.25;
-      white-space: nowrap;
-      margin-top: 0.15rem;
-    }
-
-    .status-merged {
-      background: var(--merged-soft);
-      color: var(--merged);
-    }
-
-    .status-open {
-      background: var(--open-soft);
-      color: var(--open);
-    }
-
-    .status-ci {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .pr-body {
-      min-width: 0;
-    }
-
-    .pr-title-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.45rem 0.75rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .pr-link {
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      color: var(--ink);
-    }
-
-    .pr-link:hover {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .pr-diff {
-      font-size: 0.82rem;
-      color: var(--ink-3);
-    }
-
-    .pr-detail {
-      margin: 0;
-      font-size: 0.91rem;
-      color: var(--ink-2);
-      max-width: 62ch;
-    }
-
-    /* Filter bar */
-    .filter-bar {
+    /* Segmented tabs */
+    .seg-tabs {
       display: inline-flex;
       flex-wrap: wrap;
-      gap: 0.35rem;
-      padding: 0.25rem;
-      background: #ebeff3;
-      border-radius: var(--radius-md);
+      gap: 0.25rem;
+      padding: 0.22rem;
+      background: var(--surface-2);
+      border-radius: var(--r-md);
+      border: 1px solid var(--rule);
     }
 
-    .filter-btn {
+    .seg-tab {
       border: 0;
       background: transparent;
       color: var(--ink-2);
-      font: inherit;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 500;
-      padding: 0.38rem 0.8rem;
-      border-radius: 6px;
+      padding: 0.4rem 0.85rem;
+      border-radius: 7px;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .filter-btn:hover {
+    .seg-tab:hover {
       color: var(--ink);
     }
 
-    .filter-btn[aria-pressed="true"] {
+    .seg-tab[aria-selected="true"],
+    .seg-tab[aria-pressed="true"] {
       background: var(--surface);
       color: var(--ink);
       font-weight: 600;
-      box-shadow: 0 1px 2px rgba(17, 22, 29, 0.08);
+      box-shadow: 0 1px 3px rgba(14, 19, 26, 0.1);
     }
 
-    /* Featured project bands */
-    .featured-stack {
-      display: grid;
-      gap: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .featured-card {
+    /* Open source bench */
+    .bench-panel {
       background: var(--surface);
       border: 1px solid var(--rule);
-      border-radius: var(--radius-lg);
-      padding: 1.85rem;
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      gap: 2rem;
-      align-items: center;
+      border-radius: var(--r-lg);
+      overflow: hidden;
     }
 
-    .featured-card[hidden],
-    .project-item[hidden] {
+    .bench-panel[hidden] {
       display: none;
     }
 
-    .project-header-line {
+    .pipe-wrap {
+      padding: 1.5rem 1.6rem 1.25rem;
+      border-bottom: 1px solid var(--rule);
+      background: var(--surface-hover);
+    }
+
+    .pipe-label {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 0.5rem 1rem;
-      margin-bottom: 0.55rem;
-    }
-
-    .project-title {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.45rem;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin: 0;
-      color: var(--ink);
-    }
-
-    .project-kind {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--ink-3);
-    }
-
-    .project-summary {
-      margin: 0 0 1rem;
-      color: var(--ink-2);
-      font-size: 0.96rem;
-      max-width: 56ch;
-    }
-
-    .project-points {
-      margin: 0 0 1.15rem;
-      padding-left: 1.15rem;
-      color: var(--ink-2);
-      font-size: 0.92rem;
-      max-width: 58ch;
-    }
-
-    .project-points li + li {
-      margin-top: 0.4rem;
-    }
-
-    .project-stack-line {
-      margin: 0 0 1.15rem;
+      margin-bottom: 1rem;
       font-size: 0.84rem;
       color: var(--ink-3);
     }
 
-    .project-links {
+    .pipe-track {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.9rem;
+      gap: 0.45rem;
     }
 
-    .link-primary {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1.5px solid var(--accent);
-      padding-bottom: 1px;
-    }
-
-    .link-primary:hover {
-      color: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .link-secondary {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--ink-2);
-      text-decoration: none;
-      border-bottom: 1px solid var(--rule-strong);
-      padding-bottom: 1px;
-    }
-
-    .link-secondary:hover {
-      color: var(--ink);
-      border-color: var(--ink);
-    }
-
-    /* Disclosure notes */
-    .tech-notes {
-      margin-top: 1.1rem;
-      border-top: 1px solid var(--rule);
-      padding-top: 0.85rem;
-    }
-
-    .tech-notes summary {
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--ink);
-      list-style: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .tech-notes summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .tech-notes summary::before {
-      content: "+";
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 18px;
-      height: 18px;
+    .pipe-node {
+      padding: 0.45rem 0.72rem;
       border: 1px solid var(--rule-strong);
-      border-radius: 3px;
-      font-size: 0.82rem;
-      line-height: 1;
-      color: var(--accent);
-    }
-
-    .tech-notes[open] summary::before {
-      content: "-";
-    }
-
-    .tech-notes p {
-      margin: 0.65rem 0 0;
-      font-size: 0.89rem;
-      color: var(--ink-2);
-      max-width: 58ch;
-    }
-
-    /* Diagrams */
-    .diagram-panel {
-      background: #f9fafb;
-      border: 1px solid var(--rule);
-      border-radius: var(--radius-md);
-      padding: 1.15rem;
-    }
-
-    .diagram-caption {
-      margin: 0 0 0.85rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--ink-3);
-    }
-
-    .diagram-svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .gemm-stages {
-      display: grid;
-      gap: 0.75rem;
-    }
-
-    .gemm-stage {
+      border-radius: var(--r-sm);
       background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius-sm);
-      padding: 0.72rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-3);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
     }
 
-    .gemm-stage.is-peak {
+    .pipe-node.is-hit {
+      background: var(--accent-soft);
       border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+      transform: translateY(-2px);
+    }
+
+    .pipe-node.is-hit-warn {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      color: var(--warn);
+      font-weight: 600;
+      transform: translateY(-2px);
+    }
+
+    .pipe-sep {
+      color: var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      user-select: none;
+    }
+
+    .oss-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    }
+
+    .pr-selector-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-right: 1px solid var(--rule);
+    }
+
+    .pr-selector-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      padding: 1.15rem 1.35rem;
+      cursor: pointer;
+      display: grid;
+      gap: 0.35rem;
+      transition: background-color 0.15s ease;
+    }
+
+    .pr-selector-list li:last-child .pr-selector-btn {
+      border-bottom: 0;
+    }
+
+    .pr-selector-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .pr-selector-btn[aria-pressed="true"] {
       background: var(--accent-soft);
     }
 
-    .gemm-stage-top {
+    .pr-top-row {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
-      font-size: 0.88rem;
+      gap: 0.65rem;
+    }
+
+    .pr-id {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .pill-ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .pill-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .pill-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pr-name {
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--ink);
     }
 
-    .gemm-stage.is-peak .gemm-stage-top {
-      color: var(--accent);
+    .pr-stat {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-3);
     }
 
-    .gemm-stage p {
-      margin: 0.2rem 0 0;
-      font-size: 0.83rem;
+    .pr-detail-pane {
+      padding: 1.5rem 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .pr-detail-pane h3 {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0.55rem 0 0.55rem;
+    }
+
+    .pr-detail-pane p {
+      margin: 0 0 0.9rem;
+      color: var(--ink-2);
+      font-size: 0.94rem;
+      max-width: 58ch;
+    }
+
+    .touched-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0 0 0.85rem;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.18rem 0.48rem;
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+    }
+
+    /* Volcano State Machine */
+    .sm-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    }
+
+    .sm-canvas-area {
+      padding: 1.4rem 1.5rem;
+      border-right: 1px solid var(--rule);
+    }
+
+    .sm-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .sm-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--surface-hover);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-md);
+    }
+
+    .sm-node {
+      cursor: pointer;
+    }
+
+    .sm-node rect {
+      fill: var(--surface);
+      stroke: var(--rule-strong);
+      stroke-width: 1.5;
+      transition: fill 0.15s ease, stroke 0.15s ease;
+    }
+
+    .sm-node text {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      fill: var(--ink);
+      pointer-events: none;
+    }
+
+    .sm-node:hover rect {
+      stroke: var(--accent);
+    }
+
+    .sm-node.is-active rect {
+      fill: var(--accent);
+      stroke: var(--accent);
+    }
+
+    .sm-node.is-active text {
+      fill: #ffffff;
+    }
+
+    .sm-node.is-target rect {
+      fill: var(--ok-soft);
+      stroke: var(--ok);
+    }
+
+    .sm-edge {
+      stroke: var(--rule-strong);
+      stroke-width: 1.5;
+      fill: none;
+      transition: stroke 0.15s ease, stroke-width 0.15s ease;
+    }
+
+    .sm-edge.is-active {
+      stroke: var(--accent);
+      stroke-width: 2.3;
+    }
+
+    .sm-inspector {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .sm-inspector h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin: 0.35rem 0 0.5rem;
+    }
+
+    .sm-inspector p {
+      margin: 0 0 0.85rem;
+      font-size: 0.92rem;
       color: var(--ink-2);
     }
 
-    /* Secondary projects 2-col editorial grid */
-    .projects-grid {
+    /* Interactive Data Labs */
+    .labs-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.25rem;
     }
 
-    .project-item {
+    .lab-card {
       background: var(--surface);
       border: 1px solid var(--rule);
-      border-radius: var(--radius-md);
-      padding: 1.4rem 1.5rem;
+      border-radius: var(--r-lg);
+      padding: 1.5rem;
       display: flex;
       flex-direction: column;
+      gap: 1rem;
+    }
+
+    .lab-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
       justify-content: space-between;
+      gap: 0.75rem;
     }
 
-    .project-item .project-title {
-      font-size: 1.18rem;
+    .lab-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.2rem;
     }
 
-    .project-item .project-summary {
-      font-size: 0.92rem;
-      margin-bottom: 0.8rem;
+    .lab-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-2);
     }
 
-    .project-item .project-points {
-      font-size: 0.89rem;
-      margin-bottom: 0.95rem;
+    .bar-chart {
+      display: grid;
+      gap: 0.65rem;
     }
 
-    .project-item-foot {
-      border-top: 1px solid var(--rule);
-      padding-top: 0.85rem;
+    .bar-row {
+      display: grid;
+      grid-template-columns: 142px minmax(0, 1fr) 62px;
+      align-items: center;
+      gap: 0.7rem;
+      background: transparent;
+      border: 0;
+      padding: 0.32rem 0.45rem;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease;
+    }
+
+    .bar-row:hover,
+    .bar-row[aria-pressed="true"] {
+      background: var(--surface-hover);
+    }
+
+    .bar-label {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-track {
+      display: block;
+      height: 16px;
+      background: var(--surface-2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--rule-strong);
+      border-radius: 4px;
+      transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+
+    .bar-row.is-winner .bar-fill {
+      background: var(--accent);
+    }
+
+    .bar-row[aria-pressed="true"] .bar-fill {
+      background: var(--ok);
+    }
+
+    .bar-val {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .lab-readout {
       margin-top: auto;
+      padding: 0.85rem 1rem;
+      border-radius: var(--r-md);
+      background: var(--surface-hover);
+      border: 1px solid var(--rule);
+      font-size: 0.87rem;
+      color: var(--ink-2);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem 1rem;
+      gap: 0.5rem 1rem;
     }
 
-    .project-item-foot .project-stack-line {
-      margin: 0;
-      font-size: 0.81rem;
-      min-width: 0;
+    /* Harvest Timeline */
+    .timeline-box {
+      padding: 0.85rem 0.65rem 0.65rem;
+      background: var(--surface-hover);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-md);
     }
 
-    .nowrap {
-      white-space: nowrap;
-    }
-
-    .empty-filter {
-      display: none;
-      margin-top: 1rem;
-      padding: 1.25rem;
-      background: var(--surface);
-      border: 1px dashed var(--rule-strong);
-      border-radius: var(--radius-md);
-      font-size: 0.94rem;
-      color: var(--ink-2);
-    }
-
-    .empty-filter.is-visible {
+    .timeline-svg {
       display: block;
+      width: 100%;
+      height: auto;
     }
 
-    /* Skills and background ledger */
-    .info-grid {
+    .cp-dot {
+      cursor: pointer;
+    }
+
+    .cp-dot circle.hit {
+      fill: transparent;
+    }
+
+    .cp-dot circle.vis {
+      fill: var(--surface);
+      stroke: var(--accent);
+      stroke-width: 2;
+      transition: r 0.15s ease, fill 0.15s ease, stroke 0.15s ease;
+    }
+
+    .cp-dot.is-stage circle.vis {
+      stroke: var(--ok);
+      fill: var(--ok-soft);
+    }
+
+    .cp-dot.is-active circle.vis {
+      fill: var(--accent);
+      stroke: var(--accent);
+    }
+
+    .cp-dot.is-stage.is-active circle.vis {
+      fill: var(--ok);
+      stroke: var(--ok);
+    }
+
+    .cp-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .cp-chip {
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.18rem 0.34rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .cp-chip.is-stage {
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .cp-chip[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Projects Bento */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .proj-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-lg);
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+      transition: border-color 0.15s ease, transform 0.18s ease;
+    }
+
+    .proj-card:hover {
+      border-color: var(--rule-strong);
+      transform: translateY(-2px);
+    }
+
+    .proj-card.is-wide {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .proj-card[hidden] {
+      display: none;
+    }
+
+    .proj-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .proj-name {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .proj-card.is-wide .proj-name {
+      font-size: 1.5rem;
+    }
+
+    .proj-desc {
+      margin: 0 0 0.85rem;
+      color: var(--ink-2);
+      font-size: 0.92rem;
+      max-width: 54ch;
+    }
+
+    .proj-stack {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-3);
+    }
+
+    .proj-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .mini-flow {
+      background: var(--surface-hover);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-md);
+      padding: 1rem;
+    }
+
+    .mini-flow svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .flow-pulse {
+      stroke-dasharray: 5 5;
+      animation: dashFlow 1.6s linear infinite;
+    }
+
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -20;
+      }
+    }
+
+    .proj-foot {
+      border-top: 1px solid var(--rule);
+      padding-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    /* Background ledger */
+    .bg-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 3rem;
+      gap: 2.5rem;
       align-items: start;
     }
 
-    .ledger-block {
-      border-top: 1px solid var(--rule-strong);
+    .ledger {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-lg);
+      overflow: hidden;
     }
 
     .ledger-row {
       display: grid;
-      grid-template-columns: 150px minmax(0, 1fr);
-      gap: 0.5rem 1.25rem;
-      padding: 0.9rem 0;
-      border-bottom: 1px solid var(--rule);
-      font-size: 0.93rem;
+      grid-template-columns: 145px minmax(0, 1fr);
+      gap: 0.45rem 1rem;
+      padding: 1rem 1.25rem;
+      font-size: 0.91rem;
+    }
+
+    .ledger-row + .ledger-row {
+      border-top: 1px solid var(--rule);
     }
 
     .ledger-key {
@@ -880,169 +1158,409 @@
       color: var(--ink-2);
     }
 
-    .bio-entry {
-      padding: 0.95rem 0;
-      border-bottom: 1px solid var(--rule);
+    .edu-item {
+      padding: 1.05rem 1.25rem;
     }
 
-    .bio-entry:first-child {
-      border-top: 1px solid var(--rule-strong);
+    .edu-item + .edu-item {
+      border-top: 1px solid var(--rule);
     }
 
-    .bio-entry h3 {
+    .edu-item h3 {
       font-family: var(--font-display);
-      font-size: 1.04rem;
+      font-size: 1.06rem;
       font-weight: 700;
       margin: 0 0 0.2rem;
-      color: var(--ink);
     }
 
-    .bio-meta {
-      margin: 0 0 0.45rem;
-      font-size: 0.86rem;
+    .edu-meta {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
       color: var(--ink-3);
     }
 
-    .bio-entry p:last-child {
+    .edu-item p:last-child {
       margin: 0;
-      font-size: 0.91rem;
+      font-size: 0.9rem;
       color: var(--ink-2);
-      max-width: 56ch;
     }
 
     /* Footer */
     .site-footer {
-      padding: 3.5rem 0 2.75rem;
+      border-top: 1px solid var(--rule);
+      padding: 3.25rem 0 2.5rem;
     }
 
-    .footer-grid {
+    .footer-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-lg);
+      padding: 1.75rem 2rem;
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      gap: 2rem;
-      padding-bottom: 2.25rem;
-      border-bottom: 1px solid var(--rule);
+      gap: 1.5rem;
     }
 
     .footer-title {
       font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.6vw, 1.9rem);
       font-weight: 700;
-      font-size: clamp(1.5rem, 2.8vw, 1.95rem);
       letter-spacing: -0.025em;
-      margin: 0 0 0.45rem;
+      margin: 0 0 0.35rem;
     }
 
     .footer-note {
       margin: 0;
       color: var(--ink-2);
-      font-size: 0.96rem;
-      max-width: 48ch;
+      font-size: 0.94rem;
+      max-width: 50ch;
     }
 
-    .contact-actions {
+    .footer-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      align-items: center;
+      gap: 0.55rem;
     }
 
-    .footer-bottom {
-      padding-top: 1.25rem;
+    .footer-meta {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 0.5rem 1.5rem;
-      font-size: 0.84rem;
+      padding-top: 1.25rem;
+      font-size: 0.82rem;
       color: var(--ink-3);
     }
 
+    /* Slide-over Inspector Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(7, 10, 16, 0.52);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 260;
+      width: min(100%, 520px);
+      background: var(--surface);
+      border-left: 1px solid var(--rule);
+      box-shadow: var(--shadow-float);
+      transform: translateX(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 1.15rem 1.4rem;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .drawer-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .drawer-body {
+      padding: 1.4rem;
+      overflow-y: auto;
+      display: grid;
+      gap: 1.2rem;
+      align-content: start;
+    }
+
+    .drawer-body h3 {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin: 0 0 0.4rem;
+    }
+
+    .drawer-body p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 0.94rem;
+    }
+
+    .drawer-body ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--ink-2);
+      font-size: 0.92rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .drawer-foot {
+      padding: 1rem 1.4rem;
+      border-top: 1px solid var(--rule);
+      background: var(--surface-hover);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    /* Command Palette */
+    .palette-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12vh 1rem 1rem;
+      background: rgba(7, 10, 16, 0.56);
+      backdrop-filter: blur(4px);
+    }
+
+    .palette-modal[hidden] {
+      display: none;
+    }
+
+    .palette-box {
+      width: min(100%, 560px);
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+    }
+
+    .palette-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    #paletteInput {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .palette-list {
+      list-style: none;
+      margin: 0;
+      padding: 0.45rem;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .palette-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 0.62rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .palette-item:hover,
+    .palette-item.is-selected {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .palette-item span.hint {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    .palette-foot {
+      padding: 0.55rem 0.9rem;
+      border-top: 1px solid var(--rule);
+      background: var(--surface-hover);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-3);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      z-index: 350;
+      transform: translate(-50%, 16px);
+      background: var(--ink);
+      color: var(--surface);
+      padding: 0.58rem 1rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
     /* Responsive */
-    @media (max-width: 900px) {
-      .hero-grid,
-      .oss-group,
-      .featured-card,
-      .info-grid {
+    @media (max-width: 980px) {
+      .hero-brief,
+      .oss-split,
+      .sm-grid,
+      .labs-grid,
+      .bg-grid {
         grid-template-columns: 1fr;
-        gap: 1.75rem;
       }
 
-      .oss-summary {
+      .hero-brief {
+        gap: 1.35rem;
+      }
+
+      .hero-quick-links {
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+        padding-left: 0;
+        padding-top: 1rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4rem 1.25rem;
+      }
+
+      .quick-jump {
+        border-bottom: 0;
+        padding: 0.3rem 0;
+      }
+
+      .pr-selector-list,
+      .sm-canvas-area {
         border-right: 0;
         border-bottom: 1px solid var(--rule);
       }
 
-      .projects-grid {
+      .bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .proj-card.is-wide {
+        grid-column: span 2;
         grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       .wrap {
-        width: min(100% - 1.75rem, var(--container));
+        width: min(100% - 1.5rem, var(--container));
       }
 
-      .hero {
-        padding: 3rem 0 2.75rem;
-      }
-
-      .band {
-        padding: 3rem 0;
-      }
-
-      .menu-toggle {
-        display: inline-block;
-      }
-
-      .nav-list {
+      .nav-links {
         display: none;
         position: absolute;
         left: 0;
         right: 0;
-        top: 64px;
+        top: 62px;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
+        padding: 0.5rem 1rem 0.9rem;
         background: var(--surface);
         border-bottom: 1px solid var(--rule);
-        padding: 0.5rem 1rem 0.85rem;
       }
 
-      .nav-list.is-open {
+      .nav-links.is-open {
         display: flex;
       }
 
-      .nav-list a {
-        display: block;
-        padding: 0.6rem 0.25rem;
+      .nav-links a {
+        padding: 0.65rem 0.2rem;
+        border-bottom: 1px solid var(--rule);
       }
 
-      .nav-resume {
-        margin-top: 0.35rem;
-        justify-content: center;
+      .menu-toggle {
+        display: inline-flex;
       }
 
-      .featured-card {
-        padding: 1.35rem;
+      .hide-mobile {
+        display: none;
       }
 
-      .hero-actions .btn {
-        padding: 0.58rem 0.95rem;
-        font-size: 0.9rem;
+      .header-tools {
+        gap: 0.35rem;
       }
 
-      .hero-actions .btn-text {
-        padding-left: 0;
+      .tool-btn {
+        height: 32px;
+        padding: 0 0.5rem;
+        font-size: 0.8rem;
       }
 
-      .pr-item {
+      .resume-btn {
+        height: 32px;
+        padding: 0 0.65rem;
+        font-size: 0.8rem;
+      }
+
+      .hero-quick-links {
         grid-template-columns: 1fr;
-        gap: 0.4rem;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .proj-card.is-wide {
+        grid-column: auto;
+      }
+
+      .bar-row {
+        grid-template-columns: 112px minmax(0, 1fr) 54px;
       }
 
       .ledger-row {
         grid-template-columns: 1fr;
         gap: 0.2rem;
+      }
+
+      .footer-card {
+        padding: 1.35rem;
       }
     }
 
@@ -1051,9 +1569,7 @@
         scroll-behavior: auto;
       }
 
-      .hero-reveal {
-        opacity: 1;
-        transform: none;
+      .flow-pulse {
         animation: none;
       }
 
@@ -1068,426 +1584,439 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="#" class="brand">Pulkit Katariya</a>
-      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
-      <nav aria-label="Primary navigation">
-        <ul class="nav-list" id="siteNav">
+      <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span><span>kryz73</span></a>
+      <nav aria-label="Primary navigation" class="nav-group">
+        <ul class="nav-links" id="navLinks">
           <li><a href="#open-source">Open source</a></li>
+          <li><a href="#labs">Data labs</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#background">Skills and education</a></li>
+          <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
-          <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume">Resume PDF</a></li>
         </ul>
+        <div class="header-tools">
+          <button type="button" class="tool-btn hide-mobile" id="openPalette" aria-label="Open command palette">
+            <span>Jump</span>
+            <span class="kbd">Ctrl K</span>
+          </button>
+          <button type="button" class="tool-btn" id="themeToggle" aria-label="Toggle Paper or Console theme">Console</button>
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-btn">Resume</a>
+          <button type="button" class="tool-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+        </div>
       </nav>
     </div>
+    <div class="scroll-rail" aria-hidden="true"><div class="scroll-fill" id="scrollFill"></div></div>
   </header>
 
   <main id="main">
-    <section class="hero" aria-label="Introduction">
-      <div class="wrap hero-grid">
-        <div class="hero-reveal">
-          <h1 class="hero-title">Pulkit Katariya</h1>
-          <p class="hero-lead">Systems, open source, and grounded AI engineering.</p>
-          <p class="hero-copy">
-            I study Mathematics and Scientific Computing at IIITM Gwalior (B.Tech, expected 2028). I contribute C and Go patches to OpenPrinting and CNCF Volcano, optimize low-level matrix kernels, and deploy full-stack AI tools with real fallbacks and tests.
-          </p>
-          <div class="hero-actions">
-            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open resume PDF</a>
-            <a href="https://github.com/kryz73" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View GitHub</a>
-            <a href="mailto:pulkit.kr1924@gmail.com" class="btn btn-text">Email me</a>
-          </div>
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-head">
+          <h1 class="hero-name">Pulkit Katariya</h1>
+          <p class="hero-tagline">Systems code, open-source patches, and ML tools that ship.</p>
         </div>
 
-        <aside class="index-sheet hero-reveal hero-reveal-delay" aria-label="Quick index">
-          <div class="index-sheet-head">
-            <p class="index-status">
-              <span class="live-dot" aria-hidden="true"></span>
+        <div class="hero-brief">
+          <div style="display:grid; gap:1rem;">
+            <div class="status-line">
+              <span class="status-dot" aria-hidden="true"></span>
               <span>Open to SWE, systems, and AI internships</span>
+            </div>
+            <p class="hero-copy">
+              B.Tech student in Mathematics and Scientific Computing at IIITM Gwalior. I write C and Go fixes for OpenPrinting and CNCF Volcano, tune AVX2 matrix kernels, and deploy grounded LLM apps with strict schemas and fallbacks.
             </p>
+            <div class="hero-actions">
+              <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Resume PDF</a>
+              <a href="https://github.com/kryz73" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+              <button type="button" class="btn btn-subtle" data-copy-email="pulkit.kr1924@gmail.com">Copy email</button>
+            </div>
           </div>
-          <ul class="index-list">
-            <li>
-              <a href="#oss-openprinting" class="index-row">
-                <span class="index-row-name">OpenPrinting / libcupsfilters</span>
-                <span class="index-row-meta">2 merged, 1 open</span>
-              </a>
-            </li>
-            <li>
-              <a href="#oss-volcano" class="index-row">
-                <span class="index-row-name">CNCF Volcano</span>
-                <span class="index-row-meta">100% state coverage</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://paperspec.onrender.com/" target="_blank" rel="noopener noreferrer" class="index-row">
-                <span class="index-row-name">PaperSpec</span>
-                <span class="index-row-meta is-live">Live on Render</span>
-              </a>
-            </li>
-            <li>
-              <a href="#project-gemm" class="index-row">
-                <span class="index-row-name">GEMM Engine (AVX2)</span>
-                <span class="index-row-meta">70+ GFLOPS</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://acad-erp.vercel.app" target="_blank" rel="noopener noreferrer" class="index-row">
-                <span class="index-row-name">ACAD-ERP</span>
-                <span class="index-row-meta is-live">Live on Vercel</span>
-              </a>
-            </li>
-          </ul>
-        </aside>
+
+          <div class="hero-quick-links" aria-label="Live deployments and highlights">
+            <a href="https://paperspec.onrender.com/" target="_blank" rel="noopener noreferrer" class="quick-jump">
+              <span>PaperSpec</span>
+              <span class="live-tag">LIVE</span>
+            </a>
+            <a href="https://acad-erp.vercel.app" target="_blank" rel="noopener noreferrer" class="quick-jump">
+              <span>ACAD-ERP</span>
+              <span class="live-tag">LIVE</span>
+            </a>
+            <a href="#open-source" class="quick-jump" data-jump-oss="op">
+              <span>OpenPrinting</span>
+              <span class="mono" style="font-size:0.74rem;color:var(--ink-3);">2 merged</span>
+            </a>
+            <a href="#open-source" class="quick-jump" data-jump-oss="volcano">
+              <span>CNCF Volcano</span>
+              <span class="mono" style="font-size:0.74rem;color:var(--ink-3);">100% cov</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="band" id="open-source">
+    <section class="section" id="open-source">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Open source</h2>
-            <p class="section-sub">Upstream pull requests in C printing infrastructure and Go Kubernetes batch scheduling.</p>
+            <h2 class="section-title">Open source bench</h2>
+            <p class="section-sub">Click pull requests to highlight modified C filter stages, or inspect Volcano state transitions directly.</p>
+          </div>
+          <div class="seg-tabs" role="tablist" aria-label="Open source repositories">
+            <button type="button" class="seg-tab" role="tab" id="tab-op" aria-selected="true" aria-controls="panel-op">OpenPrinting / libcupsfilters</button>
+            <button type="button" class="seg-tab" role="tab" id="tab-volcano" aria-selected="false" aria-controls="panel-volcano">CNCF Volcano</button>
           </div>
         </div>
 
-        <div class="oss-ledger">
-          <article class="oss-group" id="oss-openprinting">
-            <div class="oss-summary">
-              <h3 class="oss-name"><a href="https://github.com/OpenPrinting/libcupsfilters" target="_blank" rel="noopener noreferrer">OpenPrinting / libcupsfilters</a></h3>
-              <p class="oss-desc">Core POSIX/C document and image filtering library used by CUPS on Linux and Unix systems.</p>
-              <p class="oss-stack">C, POSIX, PDFio, ICC profiles, Ghostscript, Automake</p>
+        <div class="bench-panel" id="panel-op" role="tabpanel" aria-labelledby="tab-op">
+          <div class="pipe-wrap">
+            <div class="pipe-label">
+              <span><strong>Filter pipeline map</strong> (illuminates stages touched by the selected PR)</span>
+              <span class="mono" id="pipeStatusText">Showing PR #465</span>
             </div>
-            <ul class="pr-list">
-              <li class="pr-item">
-                <span class="status-pill status-merged">Merged</span>
-                <div class="pr-body">
-                  <div class="pr-title-row">
-                    <a href="https://github.com/OpenPrinting/libcupsfilters/pull/465" target="_blank" rel="noopener noreferrer" class="pr-link">PR #465: Add print-as-image support (#279)</a>
-                    <span class="pr-diff">12 files, +1,375 / &minus;59</span>
+            <div class="pipe-track" id="pipeTrack">
+              <span class="pipe-node" data-filter="universal">universal</span>
+              <span class="pipe-sep">&rarr;</span>
+              <span class="pipe-node" data-filter="ipp-options">ipp / ipp-options</span>
+              <span class="pipe-sep">&rarr;</span>
+              <span class="pipe-node" data-filter="pdftopdf">pdftopdf</span>
+              <span class="pipe-sep">&rarr;</span>
+              <span class="pipe-node" data-filter="pwgtopdf">pwgtopdf</span>
+              <span class="pipe-sep">&rarr;</span>
+              <span class="pipe-node" data-filter="ghostscript">ghostscript</span>
+              <span class="pipe-sep">&rarr;</span>
+              <span class="pipe-node" data-filter="pclmtoraster">pclmtoraster</span>
+              <span class="pipe-sep">&rarr;</span>
+              <span class="pipe-node" data-filter="helpers">text / image / filter.c</span>
+            </div>
+          </div>
+
+          <div class="oss-split">
+            <ul class="pr-selector-list" id="prSelectorList">
+              <li>
+                <button type="button" class="pr-selector-btn" data-pr="465" aria-pressed="true">
+                  <div class="pr-top-row">
+                    <span class="pr-id">PR #465</span>
+                    <span class="pill pill-ok">Merged</span>
                   </div>
-                  <p class="pr-detail">Implemented print-as-image resolution handling across <code>pdftopdf</code>, <code>ghostscript</code>, <code>ipp-options</code>, <code>ipp</code>, <code>pclmtoraster</code>, and <code>universal</code>, with three new regression test suites.</p>
-                </div>
+                  <span class="pr-name">Add print-as-image support (#279)</span>
+                  <span class="pr-stat">12 files, +1,375 / -59</span>
+                </button>
               </li>
-              <li class="pr-item">
-                <span class="status-pill status-merged">Merged</span>
-                <div class="pr-body">
-                  <div class="pr-title-row">
-                    <a href="https://github.com/OpenPrinting/libcupsfilters/pull/513" target="_blank" rel="noopener noreferrer" class="pr-link">PR #513: Shared ICC streams and PDF 1.7 streaming in pwgtopdf</a>
-                    <span class="pr-diff">pwgtopdf.c, +338 / &minus;183</span>
+              <li>
+                <button type="button" class="pr-selector-btn" data-pr="513" aria-pressed="false">
+                  <div class="pr-top-row">
+                    <span class="pr-id">PR #513</span>
+                    <span class="pill pill-ok">Merged</span>
                   </div>
-                  <p class="pr-detail">Cached compressed ICC profile objects per document, fixed mixed-colorspace cleanup, streamed PDF 1.7 output without temp files, and added <code class="nowrap">test-pwgtopdf-icc</code>.</p>
-                </div>
+                  <span class="pr-name">Shared ICC streams and PDF 1.7 streaming</span>
+                  <span class="pr-stat">pwgtopdf.c, +338 / -183</span>
+                </button>
               </li>
-              <li class="pr-item">
-                <span class="status-pill status-open">Open</span>
-                <div class="pr-body">
-                  <div class="pr-title-row">
-                    <a href="https://github.com/OpenPrinting/libcupsfilters/pull/569" target="_blank" rel="noopener noreferrer" class="pr-link">PR #569: Close inputfd and outputfd across filter paths</a>
-                    <span class="pr-diff">17 files, +1,556 / &minus;244</span>
+              <li>
+                <button type="button" class="pr-selector-btn" data-pr="569" aria-pressed="false">
+                  <div class="pr-top-row">
+                    <span class="pr-id">PR #569</span>
+                    <span class="pill pill-warn">Open</span>
                   </div>
-                  <p class="pr-detail">Fixed early-error descriptor leaks, double-closes, and aliased descriptor bugs across filter helpers, and expanded <code>test-filter-close-fds.c</code>.</p>
-                </div>
+                  <span class="pr-name">Finish inputfd/outputfd closing fixes</span>
+                  <span class="pr-stat">17 files, +1,556 / -244</span>
+                </button>
               </li>
             </ul>
+
+            <div class="pr-detail-pane" id="prDetailPane">
+              <div>
+                <span class="pill pill-ok" id="prBadge">Merged</span>
+                <h3 id="prHeading">PR #465: Add print-as-image support (#279)</h3>
+                <p id="prSummary">Added print-as-image option parsing, streaming rasterization, and default resolution lookup across the PDF printing pipeline, accompanied by three new regression test suites.</p>
+                <div class="touched-chips" id="prFiles"></div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
+                <a href="https://github.com/OpenPrinting/libcupsfilters/pull/465" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="prLink">Inspect PR on GitHub</a>
+                <a href="https://github.com/OpenPrinting/libcupsfilters" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Repository</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bench-panel" id="panel-volcano" role="tabpanel" aria-labelledby="tab-volcano" hidden>
+          <div class="sm-grid">
+            <div class="sm-canvas-area">
+              <div class="sm-head">
+                <span class="mono" style="font-size:0.8rem; color:var(--ink-3);">Click any state to trace tested transitions</span>
+                <div class="seg-tabs" role="group" aria-label="Volcano state machine">
+                  <button type="button" class="seg-tab" data-sm="jobflow" aria-pressed="true">JobFlow</button>
+                  <button type="button" class="seg-tab" data-sm="queue" aria-pressed="false">Queue</button>
+                </div>
+              </div>
+              <svg id="smSvg" class="sm-svg" viewBox="0 0 600 260" role="img" aria-label="Interactive Volcano controller state machine diagram"></svg>
+            </div>
+            <div class="sm-inspector">
+              <div>
+                <span class="pill pill-accent" id="smBadge">pkg/controllers/jobflow/state/</span>
+                <h3 id="smTitle">Pending</h3>
+                <p id="smDesc">Initial phase for newly submitted DAG workflows. Evaluates completed, running, and failed child jobs on SyncJobFlowAction.</p>
+                <div class="touched-chips" id="smEdges"></div>
+              </div>
+              <div>
+                <p class="mono" style="font-size:0.78rem; color:var(--ink-3); margin:0 0 0.75rem;">Also covered: <code>pkg/controllers/job/state/</code> (100% statement coverage in CI).</p>
+                <a href="https://github.com/volcano-sh/volcano" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View volcano-sh/volcano</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="labs">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Interactive data labs</h2>
+            <p class="section-sub">Real benchmarks and sampling schedules extracted directly from the Viral and Harvest repositories.</p>
+          </div>
+        </div>
+
+        <div class="labs-grid">
+          <article class="lab-card">
+            <div class="lab-head">
+              <div>
+                <h3 class="lab-title">Viral ablation explorer</h3>
+                <p class="lab-sub">65,881 matched videos, 4.1M+ comments (Kaggle corpus)</p>
+              </div>
+              <div class="seg-tabs" role="group" aria-label="Viral experiment suite">
+                <button type="button" class="seg-tab" data-exp="exp6" aria-pressed="true">Models</button>
+                <button type="button" class="seg-tab" data-exp="exp4" aria-pressed="false">NLP drift</button>
+                <button type="button" class="seg-tab" data-exp="exp2" aria-pressed="false">Modalities</button>
+              </div>
+            </div>
+
+            <div class="bar-chart" id="viralChart" aria-live="polite"></div>
+
+            <div class="lab-readout" id="viralReadout">
+              <span>Click any bar to inspect PR-AUC, ROC-AUC, and F1.</span>
+              <a href="https://www.kaggle.com/datasets/pulkitkr/youtube-virality-temporal-dynamics" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:none;">Dataset</a>
+            </div>
           </article>
 
-          <article class="oss-group" id="oss-volcano">
-            <div class="oss-summary">
-              <h3 class="oss-name"><a href="https://github.com/volcano-sh/volcano" target="_blank" rel="noopener noreferrer">CNCF Volcano (volcano-sh)</a></h3>
-              <p class="oss-desc">Cloud Native Computing Foundation Incubating batch scheduler for HPC and AI workloads on Kubernetes.</p>
-              <p class="oss-stack">Go, Kubernetes controllers, table-driven tests, CI</p>
+          <article class="lab-card">
+            <div class="lab-head">
+              <div>
+                <h3 class="lab-title">Harvest 13-checkpoint sampler</h3>
+                <p class="lab-sub">Dense early capture under a 10,000 units/day API quota</p>
+              </div>
+              <span class="pill pill-ok">0.02 units/snapshot</span>
             </div>
-            <ul class="pr-list">
-              <li class="pr-item">
-                <span class="status-pill status-ci">100% cov</span>
-                <div class="pr-body">
-                  <div class="pr-title-row">
-                    <a href="https://github.com/volcano-sh/volcano" target="_blank" rel="noopener noreferrer" class="pr-link">Queue and job controller state transitions</a>
-                  </div>
-                  <p class="pr-detail">Authored table-driven unit tests for <code>pkg/controllers/queue/state/</code> (<code>Open</code>, <code>Closed</code>, <code>Closing</code>, <code>Unknown</code>) and <code>pkg/controllers/job/state/</code> to catch regressions in CI.</p>
-                </div>
-              </li>
-              <li class="pr-item">
-                <span class="status-pill status-ci">7 suites</span>
-                <div class="pr-body">
-                  <div class="pr-title-row">
-                    <a href="https://github.com/volcano-sh/volcano" target="_blank" rel="noopener noreferrer" class="pr-link">JobFlow DAG workflow state machine</a>
-                  </div>
-                  <p class="pr-detail">Added 7 unit test files in <code>pkg/controllers/jobflow/state/</code> covering <code>Pending</code>, <code>Running</code>, <code>Succeed</code>, <code>Failed</code>, and <code>Terminating</code> transitions at 100% statement coverage.</p>
-                </div>
-              </li>
-            </ul>
+
+            <div class="timeline-box">
+              <svg id="harvestSvg" class="timeline-svg" viewBox="0 0 500 135" role="img" aria-label="Harvest 13 non-uniform checkpoints from 0.5h to 60h"></svg>
+            </div>
+
+            <div class="cp-buttons" id="cpButtons" role="group" aria-label="Select sampling checkpoint"></div>
+
+            <div class="lab-readout" id="harvestReadout">
+              <span>Select a checkpoint to inspect cadence and comment harvesting.</span>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="band" id="projects">
+    <section class="section" id="projects">
       <div class="wrap">
         <div class="section-head">
           <div>
             <h2 class="section-title">Selected projects</h2>
-            <p class="section-sub">Filter by area to inspect the systems, AI, and web engineering work.</p>
+            <p class="section-sub">Open any card to slide open architecture notes, verified metrics, and design tradeoffs.</p>
           </div>
-          <div class="filter-bar" role="group" aria-label="Filter projects by area">
-            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Systems</button>
-            <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI and ML</button>
-            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+          <div class="seg-tabs" role="group" aria-label="Filter projects">
+            <button type="button" class="seg-tab" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="seg-tab" data-filter="systems" aria-pressed="false">Systems</button>
+            <button type="button" class="seg-tab" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+            <button type="button" class="seg-tab" data-filter="web" aria-pressed="false">Web</button>
           </div>
         </div>
 
-        <div class="featured-stack">
-          <article class="featured-card filterable" id="project-paperspec" data-tags="ai web">
+        <div class="bento-grid" id="bentoGrid">
+          <article class="proj-card is-wide filterable" data-project="paperspec" data-tags="ai web">
             <div>
-              <div class="project-header-line">
-                <h3 class="project-title">PaperSpec</h3>
-                <span class="project-kind">AI application, live demo</span>
+              <div class="proj-top">
+                <h3 class="proj-name">PaperSpec</h3>
+                <span class="pill pill-ok">Live on Render</span>
               </div>
-              <p class="project-summary">Turns a paper URL, DOI, arXiv ID, or title query into a structured summary card with citation lineage, open-access PDF extraction, and side-by-side comparison.</p>
-              <ul class="project-points">
-                <li>Resolves papers across OpenAlex, Crossref, arXiv, OpenReview, and Semantic Scholar through SSRF-checked HTTP fetchers that block private CIDRs and validate redirects.</li>
-                <li>Uses Gemini with Pydantic v2 JSON schemas and strict timeouts so failures degrade cleanly to <code>partial_no_llm</code> instead of dropping verified metadata.</li>
-                <li>Extracts up to 14 pages from open-access PDFs with PyMuPDF for datasets, hyperparameters, and limitations. Backed by 43 passing pytest tests.</li>
-              </ul>
-              <p class="project-stack-line">FastAPI, Google Gemini API, Pydantic v2, PyMuPDF, PostgreSQL (optional TTL cache), Docker, Render</p>
-              <div class="project-links">
-                <a href="https://paperspec.onrender.com/" target="_blank" rel="noopener noreferrer" class="link-primary">Open live demo</a>
-                <a href="https://github.com/kryz73/paperspec" target="_blank" rel="noopener noreferrer" class="link-secondary">View source</a>
+              <p class="proj-desc">Turns any paper URL, DOI, arXiv ID, or title query into a structured summary card with citation lineage, open-access PDF extraction, and 2 to 4 paper comparison.</p>
+              <p class="proj-stack">FastAPI / Gemini / Pydantic v2 / PyMuPDF / Docker</p>
+              <div class="proj-actions">
+                <button type="button" class="btn btn-primary" data-inspect="paperspec">Inspect</button>
+                <a href="https://paperspec.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Live demo</a>
+                <a href="https://github.com/kryz73/paperspec" target="_blank" rel="noopener noreferrer" class="btn btn-subtle">Source</a>
               </div>
-              <details class="tech-notes">
-                <summary>Architecture notes</summary>
-                <p>The live Render instance runs in-memory with Gemini enabled and zero external database dependency. Passing <code>DATABASE_URL</code> enables 24-hour PostgreSQL caching for resolved cards, URL aliases, and PDF extractions.</p>
-              </details>
             </div>
-            <div class="diagram-panel" aria-label="PaperSpec data flow diagram">
-              <p class="diagram-caption">Request pipeline</p>
-              <svg class="diagram-svg" viewBox="0 0 380 220" role="img" aria-label="URL or query flows through SSRF-safe resolver, OpenAlex and Crossref metadata, Gemini JSON extraction with timeout fallback, and renders as a PaperCard with SVG lineage">
-                <defs>
-                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#4a5563"></path>
-                  </marker>
-                </defs>
-                <rect x="10" y="14" width="160" height="44" rx="6" fill="#ffffff" stroke="#b2bcc8" stroke-width="1.2"></rect>
-                <text x="90" y="34" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#11161d">URL, DOI, arXiv, query</text>
-                <text x="90" y="49" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#5f6c7b">POST /api/analyze</text>
+            <div class="mini-flow" aria-hidden="true">
+              <svg viewBox="0 0 320 175">
+                <rect x="8" y="10" width="136" height="36" rx="6" fill="var(--surface)" stroke="var(--rule-strong)"></rect>
+                <text x="76" y="32" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink)">URL / DOI / arXiv</text>
+                <rect x="176" y="10" width="136" height="36" rx="6" fill="var(--surface)" stroke="var(--rule-strong)"></rect>
+                <text x="244" y="32" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink)">SSRF-safe fetch</text>
+                <line x1="144" y1="28" x2="176" y2="28" stroke="var(--accent)" stroke-width="2" class="flow-pulse"></line>
+                <line x1="244" y1="46" x2="244" y2="70" stroke="var(--accent)" stroke-width="2" class="flow-pulse"></line>
 
-                <rect x="210" y="14" width="160" height="44" rx="6" fill="#ffffff" stroke="#b2bcc8" stroke-width="1.2"></rect>
-                <text x="290" y="34" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#11161d">SSRF-safe resolver</text>
-                <text x="290" y="49" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#5f6c7b">DNS/CIDR guard, 4 hops</text>
+                <rect x="176" y="70" width="136" height="36" rx="6" fill="var(--surface)" stroke="var(--rule-strong)"></rect>
+                <text x="244" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink)">OpenAlex + S2</text>
+                <rect x="8" y="70" width="136" height="36" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"></rect>
+                <text x="76" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--accent)">Gemini + PyMuPDF</text>
+                <line x1="176" y1="88" x2="144" y2="88" stroke="var(--accent)" stroke-width="2" class="flow-pulse"></line>
+                <line x1="76" y1="106" x2="76" y2="128" stroke="var(--ok)" stroke-width="2" class="flow-pulse"></line>
+                <line x1="244" y1="106" x2="244" y2="128" stroke="var(--ok)" stroke-width="2" class="flow-pulse"></line>
 
-                <line x1="170" y1="36" x2="206" y2="36" stroke="#4a5563" stroke-width="1.3" marker-end="url(#arrow)"></line>
-                <line x1="290" y1="58" x2="290" y2="86" stroke="#4a5563" stroke-width="1.3" marker-end="url(#arrow)"></line>
-
-                <rect x="210" y="90" width="160" height="44" rx="6" fill="#ffffff" stroke="#b2bcc8" stroke-width="1.2"></rect>
-                <text x="290" y="110" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#11161d">Academic graph APIs</text>
-                <text x="290" y="125" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#5f6c7b">OpenAlex, Crossref, S2</text>
-
-                <rect x="10" y="90" width="160" height="44" rx="6" fill="#ebf1fc" stroke="#1849a9" stroke-width="1.3"></rect>
-                <text x="90" y="110" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1849a9">Gemini JSON + PyMuPDF</text>
-                <text x="90" y="125" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#4a5563">Pydantic v2, 12s timeout</text>
-
-                <line x1="210" y1="112" x2="174" y2="112" stroke="#4a5563" stroke-width="1.3" marker-end="url(#arrow)"></line>
-                <line x1="90" y1="134" x2="90" y2="162" stroke="#4a5563" stroke-width="1.3" marker-end="url(#arrow)"></line>
-                <line x1="290" y1="134" x2="290" y2="162" stroke="#4a5563" stroke-width="1.3" marker-end="url(#arrow)"></line>
-
-                <rect x="10" y="166" width="360" height="42" rx="6" fill="#ffffff" stroke="#146c43" stroke-width="1.3"></rect>
-                <text x="190" y="186" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#11161d">PaperCard, SVG citation lineage, comparison matrix</text>
-                <text x="190" y="200" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#146c43">Degrades to partial_no_llm when LLM times out</text>
+                <rect x="8" y="128" width="304" height="36" rx="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3"></rect>
+                <text x="160" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ok)">PaperCard JSON + SVG Lineage (43 tests)</text>
               </svg>
             </div>
           </article>
 
-          <article class="featured-card filterable" id="project-gemm" data-tags="systems">
+          <article class="proj-card filterable" data-project="acad-erp" data-tags="web">
             <div>
-              <div class="project-header-line">
-                <h3 class="project-title">High-Performance GEMM Engine</h3>
-                <span class="project-kind">Systems and compute</span>
+              <div class="proj-top">
+                <h3 class="proj-name">ACAD-ERP</h3>
+                <span class="pill pill-ok">Live</span>
               </div>
-              <p class="project-summary">Single-precision matrix multiplication kernel written in C++ and tuned progressively from naive nested loops to an AVX2/FMA micro-kernel reaching 70+ GFLOPS.</p>
-              <ul class="project-points">
-                <li>Implemented three-level cache blocking (<code>NC &rarr; KC &rarr; MC</code>) and contiguous buffer packing following Goto&rsquo;s algorithm to keep working sets inside L1 and L2 cache and cut TLB thrashing.</li>
-                <li>Designed a <code>6 &times; 16</code> register tile using 15 of 16 YMM vector registers to issue 12 FMAs (96 FLOPs) per loop step.</li>
-                <li>Measured cache hit rates and hardware throughput with Linux <code>perf</code>.</li>
-              </ul>
-              <p class="project-stack-line">C++, AVX2, FMA, Goto&rsquo;s algorithm, Linux perf, CMake</p>
-              <div class="project-links">
-                <a href="https://github.com/kryz73/GEMM" target="_blank" rel="noopener noreferrer" class="link-primary">View source</a>
+              <p class="proj-desc">Nine-domain modular academic ERP with PostgreSQL schemas, JWT/Argon2 RBAC, student fee privacy isolation, and a typed Next.js client.</p>
+            </div>
+            <div class="proj-foot">
+              <p class="proj-stack">FastAPI / GraphQL / Next.js / PostgreSQL</p>
+              <div class="proj-actions" style="margin-top:0;">
+                <button type="button" class="btn btn-primary" data-inspect="acad-erp">Inspect</button>
+                <a href="https://acad-erp.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Demo</a>
               </div>
             </div>
-            <div class="diagram-panel" aria-label="GEMM optimization stages">
-              <p class="diagram-caption">Optimization stages</p>
-              <div class="gemm-stages">
-                <div class="gemm-stage">
-                  <div class="gemm-stage-top"><span>Naive triple-loop baseline</span></div>
-                  <p>Unblocked row-major indexing bound by memory latency.</p>
-                </div>
-                <div class="gemm-stage">
-                  <div class="gemm-stage-top"><span>3-level cache blocking + packing</span></div>
-                  <p><code>NC &rarr; KC &rarr; MC</code> tiles packed into contiguous buffers per Goto&rsquo;s algorithm.</p>
-                </div>
-                <div class="gemm-stage is-peak">
-                  <div class="gemm-stage-top"><span>AVX2/FMA 6&times;16 micro-kernel</span><span>70+ GFLOPS</span></div>
-                  <p>15 of 16 YMM registers active, 12 FMAs (96 FLOPs) per step.</p>
-                </div>
+          </article>
+
+          <article class="proj-card filterable" data-project="url-shortener" data-tags="web systems">
+            <div>
+              <div class="proj-top">
+                <h3 class="proj-name">URL Shortener</h3>
+                <span class="pill pill-accent">Go + CI</span>
+              </div>
+              <p class="proj-desc">Sub-millisecond Go redirect service using Base62 encoding, Redis Cache-Aside, fail-open IP rate limiting, Nginx, and 4-container Docker Compose.</p>
+            </div>
+            <div class="proj-foot">
+              <p class="proj-stack">Go / Chi / Redis / PostgreSQL / Nginx</p>
+              <div class="proj-actions" style="margin-top:0;">
+                <button type="button" class="btn btn-primary" data-inspect="url-shortener">Inspect</button>
+                <a href="https://github.com/kryz73/url-shortner" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Source</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card filterable" data-project="gemm" data-tags="systems">
+            <div>
+              <div class="proj-top">
+                <h3 class="proj-name">GEMM Engine</h3>
+                <span class="pill pill-accent">70+ GFLOPS</span>
+              </div>
+              <p class="proj-desc">Single-precision C++ matrix multiplication kernel optimized with 3-level Goto cache blocking and a 6x16 AVX2/FMA register tile.</p>
+            </div>
+            <div class="proj-foot">
+              <p class="proj-stack">C++ / AVX2 / FMA / Linux perf / CMake</p>
+              <div class="proj-actions" style="margin-top:0;">
+                <button type="button" class="btn btn-primary" data-inspect="gemm">Inspect</button>
+                <a href="https://github.com/kryz73/GEMM" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Source</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card filterable" data-project="resolver" data-tags="ai">
+            <div>
+              <div class="proj-top">
+                <h3 class="proj-name">ResolvER</h3>
+                <span class="pill pill-accent">&gt;95% pruned</span>
+              </div>
+              <p class="proj-desc">Two-stage entity resolution matching 50,000+ multimodal records via Sentence-Transformers, FAISS vector indexing, and LightGBM re-ranking.</p>
+            </div>
+            <div class="proj-foot">
+              <p class="proj-stack">PyTorch / FAISS / LightGBM / Dual T4</p>
+              <div class="proj-actions" style="margin-top:0;">
+                <button type="button" class="btn btn-primary" data-inspect="resolver">Inspect</button>
+                <a href="https://github.com/kryz73/ResolvER" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Source</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card filterable" data-project="stgrad" data-tags="ai">
+            <div>
+              <div class="proj-top">
+                <h3 class="proj-name">ST-GRAD</h3>
+                <span class="pill pill-accent">Local LLM</span>
+              </div>
+              <p class="proj-desc">PyTorch cross-attention stock trend model with Integrated Gradients, 42 tests, and a local Qwen2.5-3B GGUF narrative layer in 3.7 GB VRAM.</p>
+            </div>
+            <div class="proj-foot">
+              <p class="proj-stack">PyTorch / Qwen2.5-3B / llama-cpp</p>
+              <div class="proj-actions" style="margin-top:0;">
+                <button type="button" class="btn btn-primary" data-inspect="stgrad">Inspect</button>
+                <a href="https://github.com/Nyx128/st_grad" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Source</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card filterable" data-project="harvest" data-tags="systems">
+            <div>
+              <div class="proj-top">
+                <h3 class="proj-name">Harvest</h3>
+                <span class="pill pill-accent">20 MB image</span>
+              </div>
+              <p class="proj-desc">24/7 Go ingestion daemon on AWS EC2 managing a 10,000 units/day API budget across 3,500+ channels with SQLite WAL and Parquet exports.</p>
+            </div>
+            <div class="proj-foot">
+              <p class="proj-stack">Go / AWS EC2 / systemd / Parquet</p>
+              <div class="proj-actions" style="margin-top:0;">
+                <button type="button" class="btn btn-primary" data-inspect="harvest">Inspect</button>
+                <a href="https://github.com/kryz73/harvest" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Source</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card filterable" data-project="viral" data-tags="ai">
+            <div>
+              <div class="proj-top">
+                <h3 class="proj-name">Viral</h3>
+                <span class="pill pill-ok">0.6206 PR-AUC</span>
+              </div>
+              <p class="proj-desc">Leakage-free temporal ML pipeline across 65,881 videos and 4.1M+ comments with 7 ablation suites, DistilBERT drift, TreeSHAP, and MLflow.</p>
+            </div>
+            <div class="proj-foot">
+              <p class="proj-stack">Python / XGBoost / DistilBERT / MLflow</p>
+              <div class="proj-actions" style="margin-top:0;">
+                <button type="button" class="btn btn-primary" data-inspect="viral">Inspect</button>
+                <a href="https://github.com/kryz73/viral" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Source</a>
               </div>
             </div>
           </article>
         </div>
-
-        <div class="projects-grid">
-          <article class="project-item filterable" data-tags="web">
-            <div>
-              <div class="project-header-line">
-                <h3 class="project-title">ACAD-ERP</h3>
-                <span class="project-kind">Full-stack web</span>
-              </div>
-              <p class="project-summary">Modular academic ERP across 9 domains with Admin, Faculty, and Student workflows.</p>
-              <ul class="project-points">
-                <li>Relational PostgreSQL schema with foreign-key constraints and transactional integrity.</li>
-                <li>JWT HTTPBearer and Argon2 RBAC authentication with live role hydration and fee status tracking with student privacy isolation.</li>
-                <li>Unified Strawberry GraphQL API paired with a typed Next.js and React client deployed on Vercel.</li>
-              </ul>
-            </div>
-            <div class="project-item-foot">
-              <p class="project-stack-line">FastAPI, GraphQL, Next.js, PostgreSQL, Docker</p>
-              <div class="project-links">
-                <a href="https://acad-erp.vercel.app" target="_blank" rel="noopener noreferrer" class="link-primary">Live demo</a>
-                <a href="https://github.com/kryz73/acad-erp" target="_blank" rel="noopener noreferrer" class="link-secondary">Source</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-item filterable" data-tags="web systems">
-            <div>
-              <div class="project-header-line">
-                <h3 class="project-title">Scalable URL Shortener</h3>
-                <span class="project-kind">Backend service</span>
-              </div>
-              <p class="project-summary">RESTful Go URL shortener built for low-latency redirects and clean containerized deployment.</p>
-              <ul class="project-points">
-                <li>Collision-free Base62 encoding backed by PostgreSQL (<code>pgxpool</code>) and Redis Cache-Aside reads under 1 ms.</li>
-                <li>Fail-open per-IP Redis rate limiting behind an Nginx reverse proxy with gzip and forwarded IP headers.</li>
-                <li>Four-container Docker Compose stack with health probes and GitHub Actions CI running <code>-race</code> tests and Docker Buildx.</li>
-              </ul>
-            </div>
-            <div class="project-item-foot">
-              <p class="project-stack-line">Go, Chi, Redis, PostgreSQL, Nginx, Docker</p>
-              <div class="project-links">
-                <a href="https://github.com/kryz73/url-shortner" target="_blank" rel="noopener noreferrer" class="link-secondary">Source</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-item filterable" data-tags="ai">
-            <div>
-              <div class="project-header-line">
-                <h3 class="project-title">Viral</h3>
-                <span class="project-kind">ML and NLP</span>
-              </div>
-              <p class="project-summary">Leakage-free temporal prediction pipeline forecasting YouTube trending trajectories from early signals.</p>
-              <ul class="project-points">
-                <li>Evaluated 65,881 videos and 4.1M+ comments (dataset published on Kaggle) across 7 controlled ablation studies.</li>
-                <li>Dual-stage DistilBERT and VADER sentiment drift added +21.3% PR-AUC lift. Regularized XGBoost reached 0.6206 PR-AUC and 0.9784 ROC-AUC.</li>
-                <li>Logged experiments in MLflow with TreeSHAP explanations, beating LightGBM (0.4316) and PyTorch MLP (0.4597) baselines.</li>
-              </ul>
-            </div>
-            <div class="project-item-foot">
-              <p class="project-stack-line">Python, XGBoost, DistilBERT, TreeSHAP, MLflow</p>
-              <div class="project-links">
-                <a href="https://www.kaggle.com/datasets/pulkitkr/youtube-virality-temporal-dynamics" target="_blank" rel="noopener noreferrer" class="link-primary">Kaggle dataset</a>
-                <a href="https://github.com/kryz73/viral" target="_blank" rel="noopener noreferrer" class="link-secondary">Source</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-item filterable" data-tags="systems">
-            <div>
-              <div class="project-header-line">
-                <h3 class="project-title">Harvest</h3>
-                <span class="project-kind">Data infrastructure</span>
-              </div>
-              <p class="project-summary">24/7 Go ingestion daemon provisioned for AWS EC2 to capture video trajectories under strict API limits.</p>
-              <ul class="project-points">
-                <li>Zero-quota RSS/Atom discovery worker pool and thread-safe quota governor handling 10,000 units/day across 3,500+ channels (0.02 units/snapshot).</li>
-                <li>13-checkpoint state machine (0.5h to 60h) writing SQLite WAL state and Snappy-compressed Parquet partitions.</li>
-                <li>Automated <code>setup.sh</code> (2 GB swapfile for 1 GB instances), <code>systemd</code> supervision, and a 20 MB multi-stage <code>scratch</code> Docker image.</li>
-              </ul>
-            </div>
-            <div class="project-item-foot">
-              <p class="project-stack-line">Go, AWS EC2, systemd, SQLite, Parquet, Docker</p>
-              <div class="project-links">
-                <a href="https://github.com/kryz73/harvest" target="_blank" rel="noopener noreferrer" class="link-secondary">Source</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-item filterable" data-tags="ai">
-            <div>
-              <div class="project-header-line">
-                <h3 class="project-title">ResolvER</h3>
-                <span class="project-kind">Vector retrieval</span>
-              </div>
-              <p class="project-summary">Two-stage entity resolution pipeline matching noisy multimodal records across 50,000+ entities.</p>
-              <ul class="project-points">
-                <li>Dense Sentence-Transformers embeddings indexed in FAISS (L2 and cosine similarity) reduced candidate pairs by more than 95%.</li>
-                <li>Ran batch embedding inference on Dual Tesla T4 GPUs with a tuned LightGBM verification ranker.</li>
-              </ul>
-            </div>
-            <div class="project-item-foot">
-              <p class="project-stack-line">PyTorch, FAISS, Sentence-Transformers, LightGBM</p>
-              <div class="project-links">
-                <a href="https://github.com/kryz73/ResolvER" target="_blank" rel="noopener noreferrer" class="link-secondary">Source</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-item filterable" data-tags="ai">
-            <div>
-              <div class="project-header-line">
-                <h3 class="project-title">ST-GRAD</h3>
-                <span class="project-kind">Deep learning and local LLM</span>
-              </div>
-              <p class="project-summary">Reproducible implementation and explainability suite for multi-view cross-attention stock trend prediction.</p>
-              <ul class="project-points">
-                <li>PyTorch MVCA and bidirectional diffusion with Integrated Gradients and 42 automated tests checking equations and leakage-free splits.</li>
-                <li>Local Qwen2.5-3B-Instruct (GGUF via <code>llama-cpp-python</code>) narrative layer using grounding prompts and sequential GPU VRAM swapping (3.7 GB limit).</li>
-              </ul>
-            </div>
-            <div class="project-item-foot">
-              <p class="project-stack-line">Python, PyTorch, Qwen2.5-3B GGUF, llama-cpp</p>
-              <div class="project-links">
-                <a href="https://github.com/Nyx128/st_grad" target="_blank" rel="noopener noreferrer" class="link-secondary">Source</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="empty-filter" id="emptyFilter" role="status">No projects match that filter.</div>
       </div>
     </section>
 
-    <section class="band" id="background">
-      <div class="wrap info-grid">
+    <section class="section" id="about">
+      <div class="wrap bg-grid">
         <div>
           <div class="section-head">
-            <h2 class="section-title">Technical skills</h2>
+            <h2 class="section-title">Technical stack</h2>
           </div>
-          <div class="ledger-block">
+          <div class="ledger">
             <div class="ledger-row">
               <div class="ledger-key">Languages</div>
               <div class="ledger-val">C, C++, Go, Python, SQL, TypeScript, Bash</div>
             </div>
             <div class="ledger-row">
-              <div class="ledger-key">Systems and cloud</div>
+              <div class="ledger-key">Systems &amp; cloud</div>
               <div class="ledger-val">POSIX, AVX2/SIMD, Linux perf, CMake, Docker, Docker Compose, Kubernetes, AWS (EC2, S3), Nginx, systemd, GitHub Actions, Render, Vercel</div>
             </div>
             <div class="ledger-row">
-              <div class="ledger-key">Backend and web</div>
+              <div class="ledger-key">Backend &amp; web</div>
               <div class="ledger-val">FastAPI, Strawberry GraphQL, Chi, REST APIs, Pydantic v2, SSRF defense, JWT/RBAC, Next.js, React, HTML5, CSS3, Tailwind CSS</div>
             </div>
             <div class="ledger-row">
-              <div class="ledger-key">AI, ML, and data</div>
+              <div class="ledger-key">AI, ML &amp; data</div>
               <div class="ledger-val">Gemini API, local LLMs (GGUF, llama-cpp), PyMuPDF, PyTorch, DistilBERT, Sentence-Transformers, FAISS, XGBoost, LightGBM, Scikit-learn, TreeSHAP, MLflow, PostgreSQL, Redis, Parquet, DuckDB, SQLite</div>
             </div>
           </div>
@@ -1495,22 +2024,24 @@
 
         <div>
           <div class="section-head">
-            <h2 class="section-title">Education and leadership</h2>
+            <h2 class="section-title">Education &amp; leadership</h2>
           </div>
-          <div class="bio-entry">
-            <h3>IIITM Gwalior</h3>
-            <p class="bio-meta">B.Tech in Mathematics and Scientific Computing, 2024 to 2028 (<span class="nowrap">CGPA 8.11/10</span>)</p>
-            <p>Coursework covers Data Structures and Algorithms, Design and Analysis of Algorithms, Object-Oriented Programming, Operating Systems, Software Engineering, Database Systems, Computer Networks, Linear Algebra, and Probability and Statistics.</p>
-          </div>
-          <div class="bio-entry">
-            <h3>Applied Data Science Lab, WorldQuant University</h3>
-            <p class="bio-meta">Certification, verified on Credly</p>
-            <p>Eight end-to-end projects spanning ETL pipelines, SQL and NoSQL ingestion, supervised and unsupervised modeling, and result visualization. <a href="https://www.credly.com/badges/3305020a-3cbf-4ea1-9985-18906923e131" target="_blank" rel="noopener noreferrer" class="link-secondary">View badge</a></p>
-          </div>
-          <div class="bio-entry">
-            <h3>AI Exploration and Innovation Society (AXIS)</h3>
-            <p class="bio-meta">Founder and Executive Lead, IIITM Gwalior</p>
-            <p>Founded the departmental AI society at IIITM Gwalior for technical discussions, peer learning, and hands-on projects in AI and software systems.</p>
+          <div class="ledger">
+            <div class="edu-item">
+              <h3>IIITM Gwalior</h3>
+              <p class="edu-meta">B.Tech Math &amp; Scientific Computing | 2024 to 2028 | CGPA 8.11/10</p>
+              <p>Data Structures and Algorithms, Design and Analysis of Algorithms, Object-Oriented Programming, Operating Systems, Software Engineering, Database Systems, Computer Networks, Linear Algebra, Probability and Statistics.</p>
+            </div>
+            <div class="edu-item">
+              <h3>WorldQuant University</h3>
+              <p class="edu-meta">Applied Data Science Lab | Credly verified</p>
+              <p>Eight end-to-end projects covering ETL pipelines, SQL and NoSQL sources, supervised and unsupervised models, and visual reporting. <a href="https://www.credly.com/badges/3305020a-3cbf-4ea1-9985-18906923e131" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:none;">View badge</a></p>
+            </div>
+            <div class="edu-item">
+              <h3>AI Exploration and Innovation Society (AXIS)</h3>
+              <p class="edu-meta">Founder and Executive Lead | IIITM Gwalior</p>
+              <p>Started the departmental AI society for technical discussions, peer learning, and hands-on AI and software systems projects.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1519,87 +2050,853 @@
 
   <footer class="site-footer" id="contact">
     <div class="wrap">
-      <div class="footer-grid">
+      <div class="footer-card">
         <div>
           <h2 class="footer-title">Contact</h2>
-          <p class="footer-note">Open to software engineering, systems, cloud, and AI/ML internships. Reach me directly at <code class="nowrap">pulkit.kr1924@gmail.com</code>.</p>
+          <p class="footer-note">Open to software engineering, systems, cloud, and AI/ML internships. Reach me at <code style="white-space:nowrap;">pulkit.kr1924@gmail.com</code>.</p>
         </div>
-        <div class="contact-actions">
-          <a href="mailto:pulkit.kr1924@gmail.com" class="btn btn-primary">Email Pulkit</a>
-          <button type="button" class="btn btn-outline" id="copyEmail" data-email="pulkit.kr1924@gmail.com">Copy email</button>
+        <div class="footer-actions">
+          <a href="mailto:pulkit.kr1924@gmail.com" class="btn btn-primary">Email me</a>
+          <button type="button" class="btn btn-outline" data-copy-email="pulkit.kr1924@gmail.com">Copy email</button>
           <a href="https://github.com/kryz73" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
           <a href="https://www.linkedin.com/in/pulkit-katariya-888a86323/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
         </div>
       </div>
-      <div class="footer-bottom">
+      <div class="footer-meta">
         <span>Pulkit Katariya (kryz73)</span>
-        <span>Hosted on GitHub Pages</span>
+        <span>Press <code>Ctrl K</code> anywhere to jump, filter, or switch theme.</span>
       </div>
     </div>
   </footer>
 
+  <!-- Slide-over Inspector Drawer -->
+  <div class="backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="inspectorDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Project details</h2>
+      <button type="button" class="tool-btn" id="closeDrawer" aria-label="Close inspector">Close</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </aside>
+
+  <!-- Command Palette -->
+  <div class="palette-modal" id="paletteModal" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+    <div class="palette-box">
+      <div class="palette-input-wrap">
+        <span class="mono" style="color:var(--accent); font-weight:600;">&gt;</span>
+        <input type="text" id="paletteInput" placeholder="Jump to a project, demo, PR, or toggle theme..." autocomplete="off">
+        <button type="button" class="tool-btn" id="closePalette">Esc</button>
+      </div>
+      <ul class="palette-list" id="paletteList"></ul>
+      <div class="palette-foot">
+        <span>Up/Down to navigate, Enter to run</span>
+        <span>Esc to close</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
     (function () {
-      var toggle = document.getElementById("menuToggle");
-      var nav = document.getElementById("siteNav");
-      if (toggle && nav) {
-        toggle.addEventListener("click", function () {
-          var open = nav.classList.toggle("is-open");
-          toggle.setAttribute("aria-expanded", String(open));
-          toggle.textContent = open ? "Close" : "Menu";
+      var root = document.documentElement;
+      var toastTimer = null;
+
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("is-show");
+        }, 2100);
+      }
+
+      /* Theme polarity toggle */
+      var themeBtn = document.getElementById("themeToggle");
+      function applyTheme(t, notify) {
+        root.setAttribute("data-theme", t);
+        try { localStorage.setItem("kryz73-theme", t); } catch (e) {}
+        if (themeBtn) themeBtn.textContent = t === "console" ? "Paper" : "Console";
+        if (notify) showToast("Switched to " + (t === "console" ? "Console" : "Paper") + " theme");
+      }
+      applyTheme(root.getAttribute("data-theme") || "paper", false);
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "console" ? "paper" : "console";
+          applyTheme(next, true);
         });
-        nav.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            nav.classList.remove("is-open");
-            toggle.setAttribute("aria-expanded", "false");
-            toggle.textContent = "Menu";
+      }
+
+      /* Mobile menu */
+      var menuToggle = document.getElementById("menuToggle");
+      var navLinks = document.getElementById("navLinks");
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", function () {
+          var open = navLinks.classList.toggle("is-open");
+          menuToggle.setAttribute("aria-expanded", String(open));
+          menuToggle.textContent = open ? "Close" : "Menu";
+        });
+        navLinks.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            navLinks.classList.remove("is-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "Menu";
           });
         });
       }
 
-      var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
-      var items = Array.prototype.slice.call(document.querySelectorAll(".filterable"));
-      var empty = document.getElementById("emptyFilter");
-      buttons.forEach(function (btn) {
+      /* Scroll progress rail + active nav highlighting */
+      var scrollFill = document.getElementById("scrollFill");
+      function updateScroll() {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+        if (scrollFill) scrollFill.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", updateScroll, { passive: true });
+      updateScroll();
+
+      var navMap = {};
+      document.querySelectorAll(".nav-links a[href^='#']").forEach(function (a) {
+        navMap[a.getAttribute("href").slice(1)] = a;
+      });
+      if ("IntersectionObserver" in window) {
+        var navObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              Object.keys(navMap).forEach(function (k) {
+                navMap[k].classList.toggle("is-active", k === entry.target.id);
+              });
+            }
+          });
+        }, { rootMargin: "-35% 0px -55% 0px" });
+        ["open-source", "labs", "projects", "about", "contact"].forEach(function (id) {
+          var sec = document.getElementById(id);
+          if (sec) navObs.observe(sec);
+        });
+      }
+
+      /* Copy email buttons */
+      function copyEmail(email) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            showToast("Copied " + email);
+          }).catch(function () {
+            showToast(email);
+          });
+        } else {
+          showToast(email);
+        }
+      }
+      document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var filter = btn.getAttribute("data-filter");
-          var shown = 0;
-          buttons.forEach(function (b) {
-            b.setAttribute("aria-pressed", String(b === btn));
-          });
-          items.forEach(function (el) {
-            var tags = (el.getAttribute("data-tags") || "").split(/\s+/);
-            var match = filter === "all" || tags.indexOf(filter) !== -1;
-            el.hidden = !match;
-            if (match) shown += 1;
-          });
-          if (empty) {
-            empty.classList.toggle("is-visible", shown === 0);
-          }
+          copyEmail(btn.getAttribute("data-copy-email"));
         });
       });
 
-      var copyBtn = document.getElementById("copyEmail");
-      if (copyBtn) {
-        copyBtn.addEventListener("click", function () {
-          var email = copyBtn.getAttribute("data-email");
-          var reset = function () {
-            window.setTimeout(function () {
-              copyBtn.textContent = "Copy email";
-            }, 1800);
-          };
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(email).then(function () {
-              copyBtn.textContent = "Copied";
-              reset();
-            }).catch(function () {
-              copyBtn.textContent = email;
-            });
-          } else {
-            copyBtn.textContent = email;
-          }
+      /* Open source tabs */
+      var tabOp = document.getElementById("tab-op");
+      var tabV = document.getElementById("tab-volcano");
+      var panelOp = document.getElementById("panel-op");
+      var panelV = document.getElementById("panel-volcano");
+      function setOssTab(which) {
+        var isOp = which === "op";
+        tabOp.setAttribute("aria-selected", String(isOp));
+        tabV.setAttribute("aria-selected", String(!isOp));
+        panelOp.hidden = !isOp;
+        panelV.hidden = isOp;
+      }
+      tabOp.addEventListener("click", function () { setOssTab("op"); });
+      tabV.addEventListener("click", function () { setOssTab("volcano"); });
+      document.querySelectorAll("[data-jump-oss]").forEach(function (el) {
+        el.addEventListener("click", function () { setOssTab(el.getAttribute("data-jump-oss")); });
+      });
+
+      /* OpenPrinting PR Pipeline Tracer */
+      var prData = {
+        "465": {
+          badge: "Merged",
+          cls: "pill-ok",
+          heading: "PR #465: Add print-as-image support (#279)",
+          summary: "Added print-as-image option parsing, streaming rasterization, and default resolution lookup across the PDF printing pipeline, accompanied by three new regression test suites.",
+          filters: ["universal", "ipp-options", "pdftopdf", "ghostscript", "pclmtoraster"],
+          files: ["pdftopdf.c", "ghostscript.c", "ipp-options.c", "ipp.c", "pclmtoraster.c", "universal.c", "test-pdftopdf-print-as-image.c"],
+          url: "https://github.com/OpenPrinting/libcupsfilters/pull/465"
+        },
+        "513": {
+          badge: "Merged",
+          cls: "pill-ok",
+          heading: "PR #513: Shared ICC streams and PDF 1.7 streaming",
+          summary: "Cached compressed ICC profile objects per document, prevented mixed-colorspace corruption, streamed PDF 1.7 output directly without temp files, and added test-pwgtopdf-icc.",
+          filters: ["pwgtopdf"],
+          files: ["cupsfilters/pwgtopdf.c (+338/-183)", "test-pwgtopdf-icc"],
+          url: "https://github.com/OpenPrinting/libcupsfilters/pull/513"
+        },
+        "569": {
+          badge: "Open",
+          cls: "pill-warn",
+          heading: "PR #569: Close inputfd and outputfd across filter paths",
+          summary: "Fixed early-error file descriptor leaks, double-closes, and aliased descriptor bugs across filter helpers, resolved CodeQL alerts, and expanded test-filter-close-fds.c.",
+          filters: ["universal", "pdftopdf", "pwgtopdf", "ghostscript", "pclmtoraster", "helpers"],
+          files: ["filter.c", "bannertopdf.c", "imagetopdf.c", "imagetoraster.c", "texttopdf.c", "texttotext.c", "test-filter-close-fds.c"],
+          url: "https://github.com/OpenPrinting/libcupsfilters/pull/569"
+        }
+      };
+
+      function selectPr(id) {
+        var d = prData[id];
+        if (!d) return;
+        document.querySelectorAll(".pr-selector-btn").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-pr") === id));
+        });
+        document.getElementById("pipeStatusText").textContent = "Showing PR #" + id;
+        document.querySelectorAll("#pipeTrack .pipe-node").forEach(function (node) {
+          var key = node.getAttribute("data-filter");
+          var hit = d.filters.indexOf(key) !== -1;
+          node.classList.remove("is-hit", "is-hit-warn");
+          if (hit) node.classList.add(d.cls === "pill-warn" ? "is-hit-warn" : "is-hit");
+        });
+        var badge = document.getElementById("prBadge");
+        badge.textContent = d.badge;
+        badge.className = "pill " + d.cls;
+        document.getElementById("prHeading").textContent = d.heading;
+        document.getElementById("prSummary").textContent = d.summary;
+        document.getElementById("prLink").href = d.url;
+        var filesEl = document.getElementById("prFiles");
+        filesEl.innerHTML = "";
+        d.files.forEach(function (f) {
+          var sp = document.createElement("span");
+          sp.className = "chip";
+          sp.textContent = f;
+          filesEl.appendChild(sp);
         });
       }
+      document.querySelectorAll(".pr-selector-btn").forEach(function (b) {
+        b.addEventListener("click", function () { selectPr(b.getAttribute("data-pr")); });
+      });
+      selectPr("465");
+
+      /* Volcano State Machine Explorer */
+      var smData = {
+        jobflow: {
+          pkg: "pkg/controllers/jobflow/state/",
+          nodes: [
+            { id: "Pending", x: 35, y: 105, w: 105, desc: "Initial phase on SyncJobFlowAction. Moves to Running when child jobs start, Succeed when all complete, or Failed if any child fails/terminates.", next: ["Running", "Succeed", "Failed"] },
+            { id: "Running", x: 205, y: 105, w: 105, desc: "Actively tracks DAG vertex jobs. Advances to Succeed when all jobs complete or Failed when a job fails.", next: ["Succeed", "Failed"] },
+            { id: "Succeed", x: 400, y: 35, w: 120, desc: "Terminal success phase. Updates Prometheus jobflowSucceedPhaseCount metrics and stops re-scheduling child jobs.", next: [] },
+            { id: "Failed", x: 400, y: 112, w: 120, desc: "Terminal failure phase. Updates jobflowFailedPhaseCount metrics when child jobs fail or terminate abnormally.", next: [] },
+            { id: "Terminating", x: 400, y: 188, w: 132, desc: "Handles deletion/termination state covered by terminating_test.go in the 7-file unit test suite.", next: [] }
+          ],
+          edges: [
+            ["Pending", "Running"],
+            ["Pending", "Succeed"],
+            ["Pending", "Failed"],
+            ["Running", "Succeed"],
+            ["Running", "Failed"]
+          ]
+        },
+        queue: {
+          pkg: "pkg/controllers/queue/state/",
+          nodes: [
+            { id: "Open", x: 50, y: 45, w: 110, desc: "Accepts jobs. Handles OpenQueueAction (stays Open), CloseQueueAction (Closing or Closed), and SyncQueueAction (Unknown fallback).", next: ["Closing", "Closed", "Unknown"] },
+            { id: "Closing", x: 255, y: 45, w: 115, desc: "Drains active jobs before closing. Re-opens on OpenQueueAction, finalizes to Closed when empty, or enters Unknown.", next: ["Open", "Closed", "Unknown"] },
+            { id: "Closed", x: 445, y: 45, w: 110, desc: "Rejects new allocations. Can transition back to Open on OpenQueueAction, Closing on spec sync, or Unknown.", next: ["Open", "Closing", "Unknown"] },
+            { id: "Unknown", x: 255, y: 175, w: 115, desc: "Fallback state for unexpected spec values. Recovers cleanly to Open, Closing, or Closed on actions.", next: ["Open", "Closing", "Closed"] }
+          ],
+          edges: [
+            ["Open", "Closing"],
+            ["Closing", "Closed"],
+            ["Closing", "Open"],
+            ["Closed", "Open"],
+            ["Open", "Unknown"],
+            ["Closing", "Unknown"],
+            ["Closed", "Unknown"],
+            ["Unknown", "Open"]
+          ]
+        }
+      };
+
+      var activeSm = "jobflow";
+      var activeState = "Pending";
+
+      function renderSm() {
+        var svg = document.getElementById("smSvg");
+        var cfg = smData[activeSm];
+        var ns = "http://www.w3.org/2000/svg";
+        svg.innerHTML = "";
+
+        var defs = document.createElementNS(ns, "defs");
+        var marker = document.createElementNS(ns, "marker");
+        marker.setAttribute("id", "smArrow");
+        marker.setAttribute("viewBox", "0 0 10 10");
+        marker.setAttribute("refX", "8");
+        marker.setAttribute("refY", "5");
+        marker.setAttribute("markerWidth", "6");
+        marker.setAttribute("markerHeight", "6");
+        marker.setAttribute("orient", "auto-start-reverse");
+        var mp = document.createElementNS(ns, "path");
+        mp.setAttribute("d", "M 0 1 L 8 5 L 0 9 z");
+        mp.setAttribute("fill", "currentColor");
+        marker.appendChild(mp);
+        defs.appendChild(marker);
+        svg.appendChild(defs);
+
+        var byId = {};
+        cfg.nodes.forEach(function (n) { byId[n.id] = n; });
+        var cur = byId[activeState] || cfg.nodes[0];
+
+        cfg.edges.forEach(function (e) {
+          var a = byId[e[0]];
+          var b = byId[e[1]];
+          var ax = a.x + a.w / 2;
+          var ay = a.y + 22;
+          var bx = b.x + b.w / 2;
+          var by = b.y + 22;
+          var path = document.createElementNS(ns, "path");
+          var midX = (ax + bx) / 2;
+          var bend = 0;
+          if (activeSm === "jobflow" && e[0] === "Pending" && e[1] === "Succeed") bend = -62;
+          else if (activeSm === "jobflow" && e[0] === "Pending" && e[1] === "Failed") bend = 68;
+          else if (Math.abs(ay - by) < 10 && Math.abs(ax - bx) > 190) bend = -42;
+          path.setAttribute("d", "M " + ax + " " + ay + " Q " + midX + " " + ((ay + by) / 2 + bend) + " " + bx + " " + by);
+          path.setAttribute("class", "sm-edge" + (e[0] === cur.id ? " is-active" : ""));
+          svg.appendChild(path);
+        });
+
+        cfg.nodes.forEach(function (n) {
+          var g = document.createElementNS(ns, "g");
+          var cls = "sm-node";
+          if (n.id === cur.id) cls += " is-active";
+          else if (cur.next.indexOf(n.id) !== -1) cls += " is-target";
+          g.setAttribute("class", cls);
+          g.setAttribute("tabindex", "0");
+          g.setAttribute("role", "button");
+          g.setAttribute("aria-label", n.id + " state");
+
+          var rect = document.createElementNS(ns, "rect");
+          rect.setAttribute("x", n.x);
+          rect.setAttribute("y", n.y);
+          rect.setAttribute("width", n.w);
+          rect.setAttribute("height", 44);
+          rect.setAttribute("rx", 7);
+
+          var txt = document.createElementNS(ns, "text");
+          txt.setAttribute("x", n.x + n.w / 2);
+          txt.setAttribute("y", n.y + 27);
+          txt.setAttribute("text-anchor", "middle");
+          txt.textContent = n.id;
+
+          g.appendChild(rect);
+          g.appendChild(txt);
+          var pick = function () {
+            activeState = n.id;
+            renderSm();
+          };
+          g.addEventListener("click", pick);
+          g.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              pick();
+            }
+          });
+          svg.appendChild(g);
+        });
+
+        document.getElementById("smBadge").textContent = cfg.pkg;
+        document.getElementById("smTitle").textContent = cur.id;
+        document.getElementById("smDesc").textContent = cur.desc;
+        var edgesEl = document.getElementById("smEdges");
+        edgesEl.innerHTML = "";
+        if (cur.next.length === 0) {
+          var endChip = document.createElement("span");
+          endChip.className = "chip";
+          endChip.textContent = "Terminal / no outgoing transitions";
+          edgesEl.appendChild(endChip);
+        } else {
+          cur.next.forEach(function (t) {
+            var ch = document.createElement("span");
+            ch.className = "chip";
+            ch.textContent = cur.id + " -> " + t;
+            edgesEl.appendChild(ch);
+          });
+        }
+      }
+
+      document.querySelectorAll("[data-sm]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeSm = btn.getAttribute("data-sm");
+          activeState = smData[activeSm].nodes[0].id;
+          document.querySelectorAll("[data-sm]").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          renderSm();
+        });
+      });
+      renderSm();
+
+      /* Viral Ablation Explorer (verified viral/README.md metrics) */
+      var viralExps = {
+        exp6: [
+          { name: "ElasticNet Logistic", pr: 0.2276, roc: 0.9394, f1: 0.3293, note: "L1+L2 linear baseline at t <= 4h." },
+          { name: "LightGBM", pr: 0.4316, roc: 0.9689, f1: 0.4908, note: "Leaf-wise histogram GBDT reference." },
+          { name: "PyTorch Deep MLP", pr: 0.4597, roc: 0.9700, f1: 0.5300, note: "BatchNorm + Dropout continuous model." },
+          { name: "XGBoost (Regularized)", pr: 0.6206, roc: 0.9784, f1: 0.5972, win: true, note: "Depth-wise winner (+43.8% vs LightGBM)." }
+        ],
+        exp4: [
+          { name: "No NLP baseline (C0)", pr: 0.3629, roc: 0.9662, f1: 0.4478, note: "55 kinematic features, no comment text." },
+          { name: "Stage 1 <=1h (C1)", pr: 0.3937, roc: 0.9638, f1: 0.4688, note: "Immediate audience reactions (60.4% recall)." },
+          { name: "Static 6h (Cstatic)", pr: 0.3991, roc: 0.9643, f1: 0.4509, note: "Flat cumulative 6h comment snapshot." },
+          { name: "Stage 2 influx (C2)", pr: 0.4404, roc: 0.9655, f1: 0.4671, win: true, note: "1h < t <= 6h influx (+21.3% vs C0)." }
+        ],
+        exp2: [
+          { name: "Metadata only (M1)", pr: 0.2046, roc: 0.9200, f1: 0.3557, note: "16 static upload features." },
+          { name: "+ Creator auth (M2)", pr: 0.2005, roc: 0.9195, f1: 0.3387, note: "18 features (+creator prior)." },
+          { name: "+ Kinematics (M3)", pr: 0.3989, roc: 0.9667, f1: 0.5123, note: "35 features (+99% lift from velocity)." },
+          { name: "+ Comments (M4)", pr: 0.4181, roc: 0.9687, f1: 0.4798, win: true, note: "41 features (full modality stack)." }
+        ]
+      };
+
+      var activeExp = "exp6";
+      var activeBarIdx = 3;
+
+      function renderViral() {
+        var rows = viralExps[activeExp];
+        var maxPr = 0.65;
+        var container = document.getElementById("viralChart");
+        container.innerHTML = "";
+
+        rows.forEach(function (r, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "bar-row" + (r.win ? " is-winner" : "");
+          btn.setAttribute("aria-pressed", String(idx === activeBarIdx));
+
+          var lbl = document.createElement("span");
+          lbl.className = "bar-label";
+          lbl.textContent = r.name;
+
+          var track = document.createElement("span");
+          track.className = "bar-track";
+          var fill = document.createElement("span");
+          fill.className = "bar-fill";
+          track.appendChild(fill);
+
+          var val = document.createElement("span");
+          val.className = "bar-val";
+          val.textContent = r.pr.toFixed(4);
+
+          btn.appendChild(lbl);
+          btn.appendChild(track);
+          btn.appendChild(val);
+          btn.addEventListener("click", function () {
+            activeBarIdx = idx;
+            renderViral();
+          });
+          container.appendChild(btn);
+
+          fill.style.width = Math.max(8, (r.pr / maxPr) * 100).toFixed(1) + "%";
+        });
+
+        var cur = rows[activeBarIdx] || rows[rows.length - 1];
+        document.getElementById("viralReadout").innerHTML =
+          "<span><strong>" + cur.name + ":</strong> PR-AUC <code>" + cur.pr.toFixed(4) +
+          "</code>, ROC-AUC <code>" + cur.roc.toFixed(4) + "</code>, F1 <code>" + cur.f1.toFixed(4) +
+          "</code>. " + cur.note + "</span>" +
+          "<a href=\"https://www.kaggle.com/datasets/pulkitkr/youtube-virality-temporal-dynamics\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent); font-weight:600; text-decoration:none;\">Dataset</a>";
+      }
+
+      document.querySelectorAll("[data-exp]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeExp = btn.getAttribute("data-exp");
+          activeBarIdx = 3;
+          document.querySelectorAll("[data-exp]").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          renderViral();
+        });
+      });
+      renderViral();
+
+      /* Harvest 13-Checkpoint Sampling Timeline */
+      var checkpoints = [
+        { h: 0.5, note: "Early ignition snapshot (30m post-upload)." },
+        { h: 1.0, stage: "Stage 1", note: "Stage 1 comments (~5 pages, ~500 comments) capturing immediate audience excitement." },
+        { h: 1.5, note: "Dense early derivative checkpoint minimizing velocity truncation error." },
+        { h: 2.0, note: "2h engagement velocity and acceleration sample." },
+        { h: 3.0, note: "3h mid-ignition curve check." },
+        { h: 4.0, note: "4h cutoff used in Viral Exp 2, 3, 6, and 7." },
+        { h: 5.0, note: "5h momentum check before Stage 2 harvest." },
+        { h: 6.0, stage: "Stage 2", note: "Stage 2 comments (~15 pages, ~1,500 comments) enabling sentiment drift S(6h) - S(1h)." },
+        { h: 12.0, note: "Sparse 12h interval begins to preserve daily quota." },
+        { h: 24.0, note: "One-day circadian cycle checkpoint." },
+        { h: 36.0, note: "36h decay trajectory sample." },
+        { h: 48.0, note: "48h multi-region trending verification." },
+        { h: 60.0, note: "Terminal checkpoint: task sealed and exported to Snappy Parquet." }
+      ];
+      var activeCp = 7;
+
+      function renderHarvest() {
+        var svg = document.getElementById("harvestSvg");
+        var btns = document.getElementById("cpButtons");
+        var ns = "http://www.w3.org/2000/svg";
+        svg.innerHTML = "";
+        btns.innerHTML = "";
+
+        var x0 = 28;
+        var x1 = 472;
+        var yAxis = 88;
+        var scale = function (h) { return x0 + (h / 60) * (x1 - x0); };
+
+        var axis = document.createElementNS(ns, "line");
+        axis.setAttribute("x1", x0);
+        axis.setAttribute("x2", x1);
+        axis.setAttribute("y1", yAxis);
+        axis.setAttribute("y2", yAxis);
+        axis.setAttribute("stroke", "var(--rule-strong)");
+        axis.setAttribute("stroke-width", "2");
+        svg.appendChild(axis);
+
+        var denseBg = document.createElementNS(ns, "rect");
+        denseBg.setAttribute("x", x0);
+        denseBg.setAttribute("y", 26);
+        denseBg.setAttribute("width", scale(6) - x0);
+        denseBg.setAttribute("height", 62);
+        denseBg.setAttribute("fill", "var(--accent-soft)");
+        denseBg.setAttribute("rx", 4);
+        svg.appendChild(denseBg);
+
+        var denseLbl = document.createElementNS(ns, "text");
+        denseLbl.setAttribute("x", x0 + 6);
+        denseLbl.setAttribute("y", 40);
+        denseLbl.setAttribute("font-family", "IBM Plex Mono, monospace");
+        denseLbl.setAttribute("font-size", "9.5");
+        denseLbl.setAttribute("fill", "var(--accent)");
+        denseLbl.textContent = "Dense 0.5-6h";
+        svg.appendChild(denseLbl);
+
+        var sparseLbl = document.createElementNS(ns, "text");
+        sparseLbl.setAttribute("x", scale(30));
+        sparseLbl.setAttribute("y", 40);
+        sparseLbl.setAttribute("font-family", "IBM Plex Mono, monospace");
+        sparseLbl.setAttribute("font-size", "9.5");
+        sparseLbl.setAttribute("fill", "var(--ink-3)");
+        sparseLbl.textContent = "Sparse 12h decay";
+        svg.appendChild(sparseLbl);
+
+        [0, 6, 12, 24, 36, 48, 60].forEach(function (tick) {
+          var tx = scale(tick);
+          var tl = document.createElementNS(ns, "text");
+          tl.setAttribute("x", tx);
+          tl.setAttribute("y", 116);
+          tl.setAttribute("text-anchor", "middle");
+          tl.setAttribute("font-family", "IBM Plex Mono, monospace");
+          tl.setAttribute("font-size", "10");
+          tl.setAttribute("fill", "var(--ink-3)");
+          tl.textContent = tick + "h";
+          svg.appendChild(tl);
+        });
+
+        checkpoints.forEach(function (cp, idx) {
+          var cx = scale(cp.h);
+          var cy = cp.stage ? 62 : 76;
+          var line = document.createElementNS(ns, "line");
+          line.setAttribute("x1", cx);
+          line.setAttribute("x2", cx);
+          line.setAttribute("y1", cy);
+          line.setAttribute("y2", yAxis);
+          line.setAttribute("stroke", idx === activeCp ? "var(--accent)" : (cp.stage ? "var(--ok)" : "var(--rule-strong)"));
+          line.setAttribute("stroke-width", idx === activeCp ? "2.2" : "1.2");
+          svg.appendChild(line);
+
+          var g = document.createElementNS(ns, "g");
+          g.setAttribute("class", "cp-dot" + (cp.stage ? " is-stage" : "") + (idx === activeCp ? " is-active" : ""));
+          var hit = document.createElementNS(ns, "circle");
+          hit.setAttribute("class", "hit");
+          hit.setAttribute("cx", cx);
+          hit.setAttribute("cy", cy);
+          hit.setAttribute("r", 10);
+          var vis = document.createElementNS(ns, "circle");
+          vis.setAttribute("class", "vis");
+          vis.setAttribute("cx", cx);
+          vis.setAttribute("cy", cy);
+          vis.setAttribute("r", idx === activeCp ? 6 : 4.2);
+          g.appendChild(hit);
+          g.appendChild(vis);
+          g.addEventListener("click", function () { activeCp = idx; renderHarvest(); });
+          svg.appendChild(g);
+
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "cp-chip" + (cp.stage ? " is-stage" : "");
+          b.textContent = cp.h + "h";
+          b.setAttribute("aria-pressed", String(idx === activeCp));
+          b.addEventListener("click", function () { activeCp = idx; renderHarvest(); });
+          btns.appendChild(b);
+        });
+
+        var sel = checkpoints[activeCp];
+        document.getElementById("harvestReadout").innerHTML =
+          "<span><strong>t = " + sel.h + "h" + (sel.stage ? " (" + sel.stage + " comments)" : "") + ":</strong> " + sel.note + "</span>";
+      }
+      renderHarvest();
+
+      /* Project Filter */
+      document.querySelectorAll("[data-filter]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var f = btn.getAttribute("data-filter");
+          document.querySelectorAll("[data-filter]").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          document.querySelectorAll(".filterable").forEach(function (card) {
+            var tags = (card.getAttribute("data-tags") || "").split(/\s+/);
+            card.hidden = !(f === "all" || tags.indexOf(f) !== -1);
+          });
+        });
+      });
+
+      /* Slide-over Project Inspector */
+      var projects = {
+        paperspec: {
+          title: "PaperSpec",
+          role: "AI research card resolver and comparison app",
+          summary: "Takes any academic URL, DOI, arXiv ID, or title query and returns verified bibliographic metadata, citation lineage, open-access PDF extraction, and side-by-side paper comparison.",
+          highlights: [
+            "Resolves across OpenAlex, Crossref, arXiv, OpenReview, and Semantic Scholar (including ScienceDirect PII via Crossref alternative-id).",
+            "SSRF-safe HTML/PDF fetcher blocks loopback, private, CGNAT, link-local, and ULA CIDRs, validates up to 4 manual redirects, and caps HTML at 2 MB and PDFs at 15 MB.",
+            "Grounded Gemini (google-genai) Pydantic v2 JSON extraction with strict timeouts (12s abstract, 14s compare, 20s PDF) degrading to partial_no_llm instead of failing requests.",
+            "PyMuPDF extracts up to 14 pages (28,000 chars) for datasets, hyperparameters, results, and stated limitations.",
+            "Live Render instance runs in-memory with Gemini enabled; setting DATABASE_URL enables 24-hour PostgreSQL TTL caching. Verified with 43 passing pytest tests."
+          ],
+          stack: "FastAPI, Google Gemini API, Pydantic v2, PyMuPDF, PostgreSQL (optional), Docker, Render",
+          links: [
+            { label: "Open live demo", href: "https://paperspec.onrender.com/", primary: true },
+            { label: "View GitHub", href: "https://github.com/kryz73/paperspec" }
+          ]
+        },
+        "acad-erp": {
+          title: "ACAD-ERP",
+          role: "Modular 9-domain academic ERP",
+          summary: "Full-stack enterprise backend and web portal covering Admin, Faculty, and Student workflows with strict database integrity and privacy isolation.",
+          highlights: [
+            "Relational PostgreSQL schema spanning 9 domains with foreign-key constraints and transactional integrity.",
+            "Authentication and RBAC via JWT HTTPBearer, Argon2 password hashing, and live role hydration.",
+            "Fee status tracking and receipt URL records with strict student privacy isolation (not a payment settlement engine).",
+            "Unified Strawberry GraphQL API paired with a typed Next.js and React client deployed on Vercel."
+          ],
+          stack: "FastAPI, Strawberry GraphQL, PostgreSQL, Next.js, React, TypeScript, Docker, Vercel",
+          links: [
+            { label: "Open live demo", href: "https://acad-erp.vercel.app", primary: true },
+            { label: "View GitHub", href: "https://github.com/kryz73/acad-erp" }
+          ]
+        },
+        "url-shortener": {
+          title: "Scalable URL Shortener",
+          role: "Low-latency Go redirect microservice",
+          summary: "Containerized URL shortening backend designed for fast reads, collision-free IDs, and reproducible CI validation.",
+          highlights: [
+            "Base62 encoding over 64-bit database sequences avoids hash collisions and extra lookup round trips.",
+            "Redis Cache-Aside strategy serves hot redirects in under 1 ms, backed by PostgreSQL with pgxpool connection pooling.",
+            "Fail-open per-IP Redis rate-limiting middleware sitting behind an Nginx reverse proxy (gzip, X-Forwarded-For, X-Real-IP).",
+            "Four-service Docker Compose stack with health probes, ~15 MB non-root Alpine image, and GitHub Actions CI running go test -race and Docker Buildx."
+          ],
+          stack: "Go, Chi, Redis 7, PostgreSQL 16, Nginx, Docker Compose, GitHub Actions",
+          links: [{ label: "View GitHub", href: "https://github.com/kryz73/url-shortner", primary: true }]
+        },
+        gemm: {
+          title: "High-Performance GEMM Engine",
+          role: "FP32 matrix multiply optimization in C++",
+          summary: "Progressive optimization from naive triple-loop C++ to a hand-tuned AVX2/FMA micro-kernel hitting 70+ GFLOPS.",
+          highlights: [
+            "Three-level cache blocking (NC -> KC -> MC) with contiguous buffer packing following Goto's algorithm.",
+            "6x16 register tile keeps 15 of 16 YMM vector registers active, issuing 12 FMAs (96 FLOPs) per loop iteration.",
+            "Profiled hardware cache hit rates and throughput using Linux perf and built with CMake."
+          ],
+          stack: "C++, AVX2, FMA, Goto's algorithm, Linux perf, CMake",
+          links: [{ label: "View GitHub", href: "https://github.com/kryz73/GEMM", primary: true }]
+        },
+        resolver: {
+          title: "ResolvER",
+          role: "Two-stage semantic entity resolution",
+          summary: "Pipeline matching noisy multimodal enterprise records across 50,000+ entities using dense retrieval followed by gradient-boosted re-ranking.",
+          highlights: [
+            "Sentence-Transformers embeddings computed in batches on Dual NVIDIA Tesla T4 GPUs.",
+            "FAISS vector indexes (L2 and cosine similarity) cut the candidate comparison space by over 95%.",
+            "Tuned LightGBM verification ranker scores final candidate pairs."
+          ],
+          stack: "PyTorch, Sentence-Transformers, FAISS, LightGBM, Dual Tesla T4",
+          links: [{ label: "View GitHub", href: "https://github.com/kryz73/ResolvER", primary: true }]
+        },
+        stgrad: {
+          title: "ST-GRAD",
+          role: "Deep learning explainability and local LLM layer",
+          summary: "Reproducible implementation of multi-view cross-attention and bidirectional diffusion stock prediction paired with a grounded local LLM narrator.",
+          highlights: [
+            "Strictly separates repo reproduction from paper-aligned zero-leakage evaluation.",
+            "Integrated Gradients and counterfactual view interventions validated by 42 automated unit tests.",
+            "Local Qwen2.5-3B-Instruct (GGUF via llama-cpp-python) narrative layer enforcing non-causal grounding rules with sequential GPU VRAM swapping inside a 3.7 GB limit."
+          ],
+          stack: "Python, PyTorch, Qwen2.5-3B GGUF, llama-cpp-python",
+          links: [{ label: "View GitHub", href: "https://github.com/Nyx128/st_grad", primary: true }]
+        },
+        harvest: {
+          title: "Harvest",
+          role: "24/7 quota-aware Go ingestion daemon",
+          summary: "Autonomous daemon built for AWS EC2 t4g.micro (ARM64) collecting video engagement trajectories and dual-stage comments under a strict 10,000 units/day API cap.",
+          highlights: [
+            "Zero-quota RSS/Atom discovery across 3,500+ creator channels and 50-ID batched snapshot polling (0.02 units/snapshot).",
+            "13-checkpoint state machine (0.5h to 60h) with Stage 1 (1h) and Stage 2 (6h) comments across US, CA, GB, and AU.",
+            "SQLite WAL storage exported every 6 hours into Snappy-compressed Apache Parquet partitions.",
+            "Automated EC2 bootstrap script (2 GB swapfile), systemd unit (Restart=always, LimitNOFILE=65536), and ~20 MB scratch Docker build."
+          ],
+          stack: "Go, AWS EC2, systemd, SQLite WAL, Apache Parquet, Docker",
+          links: [{ label: "View GitHub", href: "https://github.com/kryz73/harvest", primary: true }]
+        },
+        viral: {
+          title: "Viral",
+          role: "Temporal ML and NLP prediction suite",
+          summary: "Leakage-free pipeline predicting whether early YouTube uploads (0 to 6h) will trend in the following 6 to 54 hours.",
+          highlights: [
+            "65,881 matched videos and 4.1M+ comments published openly on Kaggle (CC BY 4.0).",
+            "7 systematic ablations isolating temporal horizon, modality stack, kinematic derivatives, dual-stage sentiment drift, circadian contagion, model family, and Shorts vs long-form.",
+            "Regularized XGBoost reached 0.6206 PR-AUC and 0.9784 ROC-AUC, beating LightGBM (0.4316) and PyTorch MLP (0.4597).",
+            "Tracked runs in MLflow and explained drivers using TreeSHAP."
+          ],
+          stack: "Python, XGBoost, LightGBM, PyTorch, DistilBERT, VADER, TreeSHAP, MLflow",
+          links: [
+            { label: "Kaggle dataset", href: "https://www.kaggle.com/datasets/pulkitkr/youtube-virality-temporal-dynamics", primary: true },
+            { label: "View GitHub", href: "https://github.com/kryz73/viral" }
+          ]
+        }
+      };
+
+      var drawer = document.getElementById("inspectorDrawer");
+      var backdrop = document.getElementById("drawerBackdrop");
+      var lastFocus = null;
+
+      function openInspector(id) {
+        var p = projects[id];
+        if (!p) return;
+        lastFocus = document.activeElement;
+        document.getElementById("drawerTitle").textContent = p.title;
+        var body = document.getElementById("drawerBody");
+        body.innerHTML =
+          "<div><span class=\"pill pill-accent\">" + p.role + "</span></div>" +
+          "<div><h3>Overview</h3><p>" + p.summary + "</p></div>" +
+          "<div><h3>Key engineering details</h3><ul>" + p.highlights.map(function (h) { return "<li>" + h + "</li>"; }).join("") + "</ul></div>" +
+          "<div><h3>Stack</h3><p class=\"mono\" style=\"font-size:0.82rem;\">" + p.stack + "</p></div>";
+        var foot = document.getElementById("drawerFoot");
+        foot.innerHTML = p.links.map(function (l) {
+          return "<a href=\"" + l.href + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"btn " + (l.primary ? "btn-primary" : "btn-outline") + "\">" + l.label + "</a>";
+        }).join("");
+        drawer.classList.add("is-open");
+        backdrop.classList.add("is-open");
+        drawer.setAttribute("aria-hidden", "false");
+        backdrop.setAttribute("aria-hidden", "false");
+        document.getElementById("closeDrawer").focus();
+      }
+
+      function closeInspector() {
+        drawer.classList.remove("is-open");
+        backdrop.classList.remove("is-open");
+        drawer.setAttribute("aria-hidden", "true");
+        backdrop.setAttribute("aria-hidden", "true");
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+
+      document.querySelectorAll("[data-inspect]").forEach(function (btn) {
+        btn.addEventListener("click", function () { openInspector(btn.getAttribute("data-inspect")); });
+      });
+      document.getElementById("closeDrawer").addEventListener("click", closeInspector);
+      backdrop.addEventListener("click", closeInspector);
+
+      /* Command Palette (Ctrl/Cmd + K or /) */
+      var paletteModal = document.getElementById("paletteModal");
+      var paletteInput = document.getElementById("paletteInput");
+      var paletteList = document.getElementById("paletteList");
+      var selIdx = 0;
+
+      var commands = [
+        { label: "Open PaperSpec live demo", hint: "Render", run: function () { window.open("https://paperspec.onrender.com/", "_blank", "noopener"); } },
+        { label: "Open ACAD-ERP live demo", hint: "Vercel", run: function () { window.open("https://acad-erp.vercel.app", "_blank", "noopener"); } },
+        { label: "Open Resume PDF", hint: "resume.pdf", run: function () { window.open("resume.pdf", "_blank", "noopener"); } },
+        { label: "Toggle Paper / Console theme", hint: "Theme", run: function () { applyTheme(root.getAttribute("data-theme") === "console" ? "paper" : "console", true); } },
+        { label: "Copy email address", hint: "Clipboard", run: function () { copyEmail("pulkit.kr1924@gmail.com"); } },
+        { label: "Jump to OpenPrinting PR #465", hint: "Merged", run: function () { setOssTab("op"); selectPr("465"); location.hash = "#open-source"; } },
+        { label: "Jump to OpenPrinting PR #513", hint: "Merged", run: function () { setOssTab("op"); selectPr("513"); location.hash = "#open-source"; } },
+        { label: "Jump to OpenPrinting PR #569", hint: "Open", run: function () { setOssTab("op"); selectPr("569"); location.hash = "#open-source"; } },
+        { label: "Jump to CNCF Volcano state machine", hint: "Go", run: function () { setOssTab("volcano"); location.hash = "#open-source"; } },
+        { label: "Inspect PaperSpec architecture", hint: "Drawer", run: function () { openInspector("paperspec"); } },
+        { label: "Inspect GEMM AVX2 kernel", hint: "Drawer", run: function () { openInspector("gemm"); } },
+        { label: "Inspect Viral ML ablations", hint: "Drawer", run: function () { openInspector("viral"); } },
+        { label: "Inspect Harvest Go daemon", hint: "Drawer", run: function () { openInspector("harvest"); } },
+        { label: "Inspect ACAD-ERP", hint: "Drawer", run: function () { openInspector("acad-erp"); } },
+        { label: "Inspect URL Shortener", hint: "Drawer", run: function () { openInspector("url-shortener"); } },
+        { label: "Inspect ResolvER", hint: "Drawer", run: function () { openInspector("resolver"); } },
+        { label: "Inspect ST-GRAD", hint: "Drawer", run: function () { openInspector("stgrad"); } }
+      ];
+
+      function renderPalette() {
+        var q = (paletteInput.value || "").toLowerCase().trim();
+        var filtered = commands.filter(function (c) {
+          return !q || c.label.toLowerCase().indexOf(q) !== -1 || c.hint.toLowerCase().indexOf(q) !== -1;
+        });
+        if (selIdx >= filtered.length) selIdx = 0;
+        paletteList.innerHTML = "";
+        filtered.forEach(function (cmd, idx) {
+          var li = document.createElement("li");
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "palette-item" + (idx === selIdx ? " is-selected" : "");
+          b.innerHTML = "<span>" + cmd.label + "</span><span class=\"hint\">" + cmd.hint + "</span>";
+          b.addEventListener("click", function () {
+            closePalette();
+            cmd.run();
+          });
+          li.appendChild(b);
+          paletteList.appendChild(li);
+        });
+        paletteModal._items = filtered;
+      }
+
+      function openPalette() {
+        paletteModal.hidden = false;
+        paletteInput.value = "";
+        selIdx = 0;
+        renderPalette();
+        paletteInput.focus();
+      }
+
+      function closePalette() {
+        paletteModal.hidden = true;
+      }
+
+      document.getElementById("openPalette").addEventListener("click", openPalette);
+      document.getElementById("closePalette").addEventListener("click", closePalette);
+      paletteModal.addEventListener("click", function (e) {
+        if (e.target === paletteModal) closePalette();
+      });
+      paletteInput.addEventListener("input", function () { selIdx = 0; renderPalette(); });
+      paletteInput.addEventListener("keydown", function (e) {
+        var list = paletteModal._items || [];
+        if (e.key === "ArrowDown") { e.preventDefault(); selIdx = (selIdx + 1) % Math.max(1, list.length); renderPalette(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); selIdx = (selIdx - 1 + Math.max(1, list.length)) % Math.max(1, list.length); renderPalette(); }
+        else if (e.key === "Enter" && list[selIdx]) { e.preventDefault(); var cmd = list[selIdx]; closePalette(); cmd.run(); }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          if (paletteModal.hidden) openPalette(); else closePalette();
+        } else if (e.key === "/" && paletteModal.hidden && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          openPalette();
+        } else if (e.key === "Escape") {
+          if (!paletteModal.hidden) closePalette();
+          else if (drawer.classList.contains("is-open")) closeInspector();
+        }
+      });
     })();
   </script>
 </body>
