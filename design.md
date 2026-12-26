@@ -107,7 +107,7 @@ Headings stay in sentence case. No ALL-CAPS tracked eyebrows, no decorative `01 
 
 ## 7. Verified Fact Inventory (Zero Invented Numbers)
 
-- **OpenPrinting/libcupsfilters:** PR `#465` merged (`12 files, +1,375/-59`, print-as-image support `#279`, 3 new regression suites), PR `#513` merged (`pwgtopdf.c, +338/-183`, cached ICC streams, PDF 1.7 streaming, `test-pwgtopdf-icc`), PR `#569` open (`17 files, +1,556/-244`, `inputfd`/`outputfd` leaks and aliasing fixes).
+- **OpenPrinting/libcupsfilters:** PR `#465` merged (`12 files, +1,375/-59`, print-as-image support `#279`, 3 new regression suites), PR `#513` merged (`pwgtopdf.c, +338/-183`, cached ICC streams, PDF 1.7 streaming, `test-pwgtopdf-icc`), PR `#569` merged (`17 files, +1,556/-244`, `inputfd`/`outputfd` leaks and aliasing fixes).
 - **CNCF Volcano:** `pkg/controllers/queue/state/`, `pkg/controllers/job/state/`, `pkg/controllers/jobflow/state/` (7 files, 423 lines, 100% statement coverage).
 - **GEMM:** Naive triple-loop to 3-level cache blocking (`NC -> KC -> MC`) and Goto packing to `6x16` AVX2/FMA micro-kernel (15 of 16 YMM registers, 12 FMAs / 96 FLOPs per step), `70+ GFLOPS` peak (intermediate modes illustrate access pattern, never fabricated GFLOPS numbers).
 - **PaperSpec:** Live at `https://paperspec.onrender.com/`, repo `kryz73/paperspec`, OpenAlex/Crossref/arXiv/OpenReview/Semantic Scholar, SSRF DNS/CIDR blocking + 4-hop redirect checks, Gemini Pydantic v2 JSON with `12s` timeout and `partial_no_llm` fallback, PyMuPDF up to 14 pages / 28,000 chars, optional PostgreSQL 24h TTL cache (Render runs in-memory with Gemini enabled), `43 passed` pytest tests.

@@ -1642,7 +1642,7 @@
             </a>
             <a href="#open-source" class="quick-jump" data-jump-oss="op">
               <span>OpenPrinting</span>
-              <span class="mono" style="font-size:0.74rem;color:var(--ink-3);">2 merged</span>
+              <span class="mono" style="font-size:0.74rem;color:var(--ink-3);">3 merged</span>
             </a>
             <a href="#open-source" class="quick-jump" data-jump-oss="volcano">
               <span>CNCF Volcano</span>
@@ -1715,7 +1715,7 @@
                 <button type="button" class="pr-selector-btn" data-pr="569" aria-pressed="false">
                   <div class="pr-top-row">
                     <span class="pr-id">PR #569</span>
-                    <span class="pill pill-warn">Open</span>
+                    <span class="pill pill-ok">Merged</span>
                   </div>
                   <span class="pr-name">Finish inputfd/outputfd closing fixes</span>
                   <span class="pr-stat">17 files, +1,556 / -244</span>
@@ -2235,8 +2235,8 @@
           url: "https://github.com/OpenPrinting/libcupsfilters/pull/513"
         },
         "569": {
-          badge: "Open",
-          cls: "pill-warn",
+          badge: "Merged",
+          cls: "pill-ok",
           heading: "PR #569: Close inputfd and outputfd across filter paths",
           summary: "Fixed early-error file descriptor leaks, double-closes, and aliased descriptor bugs across filter helpers, resolved CodeQL alerts, and expanded test-filter-close-fds.c.",
           filters: ["universal", "pdftopdf", "pwgtopdf", "ghostscript", "pclmtoraster", "helpers"],
@@ -2825,7 +2825,7 @@
         { label: "Copy email address", hint: "Clipboard", run: function () { copyEmail("pulkit.kr1924@gmail.com"); } },
         { label: "Jump to OpenPrinting PR #465", hint: "Merged", run: function () { setOssTab("op"); selectPr("465"); location.hash = "#open-source"; } },
         { label: "Jump to OpenPrinting PR #513", hint: "Merged", run: function () { setOssTab("op"); selectPr("513"); location.hash = "#open-source"; } },
-        { label: "Jump to OpenPrinting PR #569", hint: "Open", run: function () { setOssTab("op"); selectPr("569"); location.hash = "#open-source"; } },
+        { label: "Jump to OpenPrinting PR #569", hint: "Merged", run: function () { setOssTab("op"); selectPr("569"); location.hash = "#open-source"; } },
         { label: "Jump to CNCF Volcano state machine", hint: "Go", run: function () { setOssTab("volcano"); location.hash = "#open-source"; } },
         { label: "Inspect PaperSpec architecture", hint: "Drawer", run: function () { openInspector("paperspec"); } },
         { label: "Inspect GEMM AVX2 kernel", hint: "Drawer", run: function () { openInspector("gemm"); } },
